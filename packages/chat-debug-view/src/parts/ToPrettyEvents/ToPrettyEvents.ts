@@ -6,6 +6,7 @@ import { getEventSubType } from '../GetEventSubType/GetEventSubType.ts'
 import * as GetResponseMap from '../GetResponseMap/GetResponseMap.ts'
 import { getResponsePayloadSize } from '../GetResponsePayloadSize/GetResponsePayloadSize.ts'
 import { getStartedTimestamp } from '../GetStartedTimestamp/GetStartedTimestamp.ts'
+import { isRecord } from '../IsRecord/IsRecord.ts'
 
 const withSubType = (event: ChatViewEvent): ChatViewEvent => {
   return {
@@ -71,8 +72,7 @@ const getMergedRequestResponseEvent = (item: ChatViewEvent, response: ChatViewEv
 
 // TODO maybe chat-tool-worker should return a status code.
 const getToolCallStatus = (response: ChatViewEvent): number => {
-  // @ts-ignore
-  if (response && response.toolCallResult && response.toolCallResult.error) {
+  if (isRecord(response?.toolCallResult) && response.toolCallResult.error) {
     return 400
   }
   return 200

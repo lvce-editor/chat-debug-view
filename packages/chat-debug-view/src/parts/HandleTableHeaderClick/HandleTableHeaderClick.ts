@@ -7,7 +7,7 @@ export const handleTableHeaderClick = (state: ChatDebugViewState, value: string)
   if (!TableColumn.isTableColumn(value)) {
     return state
   }
-  const newSortDescending = sortColumn === value ? !sortDescending : false
+  const newSortDescending = sortColumn === value && !sortDescending
   const nextState = {
     ...state,
     sortColumn: value,

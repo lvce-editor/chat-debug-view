@@ -14,10 +14,7 @@ export const normalizeSelectedEventCategoryFilters = (
   const validSelectedEventCategoryFilters = uniqueSelectedEventCategoryFilters.filter((value): value is EventCategoryFilterType => {
     return eventCategoryFilters.includes(value)
   })
-  if (validSelectedEventCategoryFilters.length === 0) {
-    return [All]
-  }
-  if (validSelectedEventCategoryFilters.includes(All)) {
+  if (validSelectedEventCategoryFilters.length === 0 || validSelectedEventCategoryFilters.includes(All)) {
     return [All]
   }
   return validSelectedEventCategoryFilters

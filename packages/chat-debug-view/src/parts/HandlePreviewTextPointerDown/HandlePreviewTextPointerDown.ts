@@ -6,10 +6,7 @@ import { clampPreviewTextDeltaY, getPreviewTextLineCount, getPreviewTextViewport
 import * as UiStrings from '../UiStrings/UiStrings.ts'
 
 const hasNumberedTextPreview = (state: ChatDebugViewState, previewEvent: unknown): previewEvent is string => {
-  if (typeof previewEvent !== 'string') {
-    return false
-  }
-  if (previewEvent === UiStrings.ImageCouldNotBeLoaded) {
+  if (typeof previewEvent !== 'string' || previewEvent === UiStrings.ImageCouldNotBeLoaded) {
     return false
   }
   return !state.selectedEvent || !isChatMessageUpdatedEvent(state.selectedEvent)

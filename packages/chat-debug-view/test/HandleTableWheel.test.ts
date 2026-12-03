@@ -3,8 +3,8 @@ import type { ChatViewEvent } from '../src/parts/ChatViewEvent/ChatViewEvent.ts'
 import { handleTableWheel } from '../src/parts/HandleTableWheel/HandleTableWheel.ts'
 import { createDefaultState } from '../src/parts/State/CreateDefaultState.ts'
 
-const createEvents = (count: number): readonly ChatViewEvent[] => {
-  return Array.from({ length: count }, (_, index) => {
+const createEvents = (): readonly ChatViewEvent[] => {
+  return Array.from({ length: 20 }, (_, index) => {
     return {
       eventId: index + 1,
       subType: index % 2 === 0 ? 'request' : 'response',
@@ -16,7 +16,7 @@ const createEvents = (count: number): readonly ChatViewEvent[] => {
 test('handleTableWheel should increase the table delta and visible window', () => {
   const state = {
     ...createDefaultState(),
-    events: createEvents(20),
+    events: createEvents(),
     height: 600,
     useDevtoolsLayout: true,
     width: 900,
@@ -34,7 +34,7 @@ test('handleTableWheel should increase the table delta and visible window', () =
 test('handleTableWheel should clamp negative scrolling at zero', () => {
   const state = {
     ...createDefaultState(),
-    events: createEvents(20),
+    events: createEvents(),
     height: 600,
     tableDeltaY: 24,
     useDevtoolsLayout: true,

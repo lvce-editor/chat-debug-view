@@ -10,8 +10,7 @@ import * as TableColumn from '../src/parts/TableColumn/TableColumn.ts'
 test('create should store state with the given uid', () => {
   const uid = 123
   Create.create(uid, 'file:///debug', 10, 20, 300, 400, 0, '/assets')
-  const result = ChatDebugViewStates.get(uid)
-  const { newState, oldState } = result
+  const { newState, oldState } = ChatDebugViewStates.get(uid)
 
   expect(newState.uid).toBe(uid)
   expect(newState.uri).toBe('file:///debug')

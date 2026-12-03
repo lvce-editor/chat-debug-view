@@ -18,10 +18,7 @@ const getActualIndex = (index: string | number): number => {
 
 export const handleEventRowClick = async (state: ChatDebugViewState, index: string | number, button: number = 0): Promise<ChatDebugViewState> => {
   const actual = getActualIndex(index)
-  if (!isPrimaryButton(button)) {
-    return state
-  }
-  if (actual === -1) {
+  if (actual === -1 || !isPrimaryButton(button)) {
     return state
   }
   return selectEventAtIndex(state, actual)

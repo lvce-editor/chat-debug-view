@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-debug-view.devtools-split-accessibility'
+export const name = 'chat-debug-view.devtools-main-accessibility'
 
 export const test: Test = async ({ ChatDebug, expect, Locator }) => {
   // arrange

@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.table-row-context-menu.probe'
 
+// Requires the integrated Chat Debug session and its renderer context menu.
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, ClipBoard, Command, ContextMenu, expect, Locator }) => {

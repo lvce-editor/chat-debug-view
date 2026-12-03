@@ -6,10 +6,10 @@ export const resetTableColumns = (state: ChatDebugViewState): ChatDebugViewState
   const { sortColumn, sortDescending, tableColumns } = state
   const defaultTableColumns = createTableColumns()
   if (
-    getVisibleTableColumns(tableColumns).join(',') === defaultVisibleTableColumns.join(',') &&
-    isSameTableColumnWidths(getTableColumnWidths(tableColumns), getTableColumnWidths(defaultTableColumns)) &&
     sortColumn === '' &&
-    !sortDescending
+    !sortDescending &&
+    getVisibleTableColumns(tableColumns).join(',') === defaultVisibleTableColumns.join(',') &&
+    isSameTableColumnWidths(getTableColumnWidths(tableColumns), getTableColumnWidths(defaultTableColumns))
   ) {
     return state
   }

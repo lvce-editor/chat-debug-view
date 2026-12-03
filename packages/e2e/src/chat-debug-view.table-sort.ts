@@ -24,12 +24,12 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   await ChatDebug.setEvents(events)
 
   const rows = Locator('.TableBody .TableRow')
-  const firstRowStatusCell = Locator('.TableBody .TableRow:nth-child(1) .TableCell:nth-child(3)')
-  const firstRowSizeCell = Locator('.TableBody .TableRow:nth-child(1) .TableCell:nth-child(4)')
-  const firstRowDurationCell = Locator('.TableBody .TableRow:nth-child(1) .TableCell:nth-child(5)')
-  const secondRowStatusCell = Locator('.TableBody .TableRow:nth-child(2) .TableCell:nth-child(3)')
-  const secondRowSizeCell = Locator('.TableBody .TableRow:nth-child(2) .TableCell:nth-child(4)')
-  const secondRowDurationCell = Locator('.TableBody .TableRow:nth-child(2) .TableCell:nth-child(5)')
+  const firstRowStatusCell = Locator('.TableBody .TableRow[data-index="0"] .TableCell').nth(2)
+  const firstRowSizeCell = Locator('.TableBody .TableRow[data-index="0"] .TableCell').nth(3)
+  const firstRowDurationCell = Locator('.TableBody .TableRow[data-index="0"] .TableCell').nth(4)
+  const secondRowStatusCell = Locator('.TableBody .TableRow[data-index="1"] .TableCell').nth(2)
+  const secondRowSizeCell = Locator('.TableBody .TableRow[data-index="1"] .TableCell').nth(3)
+  const secondRowDurationCell = Locator('.TableBody .TableRow[data-index="1"] .TableCell').nth(4)
 
   await expect(rows).toHaveCount(2)
   const firstRow = rows.nth(0)

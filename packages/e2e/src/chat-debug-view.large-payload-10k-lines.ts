@@ -2,11 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.large-payload-10k-lines'
 
+// Requires the integrated Chat Debug session and the event payload fixture rendered by this case.
 export const skip = 1
 
-export const test: Test = async ({ ChatDebug, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ ChatDebug, Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   const payloadText = Array.from({ length: 10_000 }, (_, index) => `line ${index + 1}`).join('\n')
   await ChatDebug.open2({
     events: [

@@ -30,8 +30,7 @@ export const selectEventAtIndex = async (state: ChatDebugViewState, selectedEven
     }
   }
   const selectedEventDetails = await LoadSelectedEvent.loadSelectedEvent({
-    // @ts-ignore
-    endEventId: selectedEvent['eventEndId'] || 0,
+    endEventId: typeof selectedEvent.eventEndId === 'number' ? selectedEvent.eventEndId : 0,
     eventId: selectedEvent.eventId,
     sessionId,
     type: selectedEvent.type,

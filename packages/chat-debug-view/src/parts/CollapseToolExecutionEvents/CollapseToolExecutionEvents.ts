@@ -73,10 +73,11 @@ const mergeRequestResponseEvents = (startedEvent: ChatViewEvent, finishedEvent: 
 }
 
 const isMatchingRequestResponsePair = (startedEvent: ChatViewEvent, finishedEvent: ChatViewEvent): boolean => {
-  if (!requestEventTypes.has(startedEvent.type) || !responseEventTypes.has(finishedEvent.type)) {
-    return false
-  }
-  if (startedEvent.sessionId !== finishedEvent.sessionId) {
+  if (
+    !requestEventTypes.has(startedEvent.type) ||
+    !responseEventTypes.has(finishedEvent.type) ||
+    startedEvent.sessionId !== finishedEvent.sessionId
+  ) {
     return false
   }
   const startedPairId = getPairId(startedEvent)

@@ -8,8 +8,8 @@ const expectedWidth = (digitCount: number): number => {
   return digitCount * 8 + 8
 }
 
-const createObjectWithKeys = (count: number): Record<string, string> => {
-  return Object.fromEntries(Array.from({ length: count }, (_, index) => [`key${index + 1}`, `value${index + 1}`]))
+const createObjectWithKeys = (): Record<string, string> => {
+  return Object.fromEntries(Array.from({ length: 100 }, (_, index) => [`key${index + 1}`, `value${index + 1}`]))
 }
 
 test('getDetailsLineNumberWidth should return 0 without selected event', () => {
@@ -39,10 +39,10 @@ test('getDetailsLineNumberWidth should size preview line numbers from the curren
 
 test('getDetailsLineNumberWidth should size payload line numbers from pretty-printed payload content', () => {
   const selectedEvent = {
-    arguments: createObjectWithKeys(100),
+    arguments: createObjectWithKeys(),
     eventId: 1,
     requestEvent: {
-      arguments: createObjectWithKeys(100),
+      arguments: createObjectWithKeys(),
       eventId: 2,
       subType: 'request',
       type: 'request',

@@ -5,17 +5,16 @@ import { ChatDebugViewTiming } from '../ClassNames/ClassNames.ts'
 import { getTimingRowDom } from '../GetTimingRowDom/GetTimingRowDom.ts'
 import { getTokenUsageDetails } from '../GetTokenUsageDetails/GetTokenUsageDetails.ts'
 
-type TokenUsageRowViewModel = {
-  readonly key: string
-  readonly value: number | undefined
-}
-
 type DefinedTokenUsageRowViewModel = {
   readonly key: string
   readonly value: number
 }
 
 const getRowViewModels = (event: ChatViewEvent): readonly DefinedTokenUsageRowViewModel[] => {
+  type TokenUsageRowViewModel = {
+    readonly key: string
+    readonly value: number | undefined
+  }
   const usageDetails = getTokenUsageDetails(event)
   if (!usageDetails) {
     return []

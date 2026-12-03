@@ -205,18 +205,12 @@ test('getTimelineNodes should render timestamp badges across the timeline', () =
     readonly text?: string
   }[]
 
-  const badgeTexts = nodes.flatMap((node, index) => {
-    if (node.className !== 'ChatDebugViewTimelineBadge') {
-      return []
+  const badgeTexts: { style: string | undefined; text: string | undefined }[] = []
+  for (const [index, node] of nodes.entries()) {
+    if (node.className === 'ChatDebugViewTimelineBadge') {
+      badgeTexts.push({ style: node.style, text: nodes[index + 1]?.text })
     }
-    const textNode = nodes[index + 1]
-    return [
-      {
-        style: node.style,
-        text: textNode?.text,
-      },
-    ]
-  })
+  }
 
   expect(badgeTexts).toEqual([
     {
