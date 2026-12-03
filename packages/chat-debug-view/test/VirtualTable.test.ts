@@ -3,8 +3,8 @@ import type { ChatViewEvent } from '../src/parts/ChatViewEvent/ChatViewEvent.ts'
 import { createDefaultState } from '../src/parts/State/CreateDefaultState.ts'
 import { applyVirtualTableState, withSelectedEventVisible } from '../src/parts/VirtualTable/VirtualTable.ts'
 
-const createEvents = (count: number): readonly ChatViewEvent[] => {
-  return Array.from({ length: count }, (_, index) => {
+const createEvents = (): readonly ChatViewEvent[] => {
+  return Array.from({ length: 8 }, (_, index) => {
     return {
       eventId: index + 1,
       subType: index % 2 === 0 ? 'request' : 'response',
@@ -16,7 +16,7 @@ const createEvents = (count: number): readonly ChatViewEvent[] => {
 test('applyVirtualTableState should clamp the visible row window to the current event list', () => {
   const state = {
     ...createDefaultState(),
-    events: createEvents(8),
+    events: createEvents(),
     height: 200,
     tableDeltaY: 500,
     width: 900,
@@ -34,7 +34,7 @@ test('applyVirtualTableState should clamp the visible row window to the current 
 test('withSelectedEventVisible should scroll the selected row into the visible window', () => {
   const state = {
     ...createDefaultState(),
-    events: createEvents(8),
+    events: createEvents(),
     height: 200,
     selectedEventIndex: 6,
     width: 900,

@@ -39,28 +39,13 @@ test('getTableBodyEventIndex should return -1 when devtools layout is disabled',
   expect(result).toBe(-1)
 })
 
-test('getTableBodyEventIndex should return -1 when pointer is outside table width', () => {
+test.each([
+  { name: 'outside table width', x: 500, y: 197 },
+  { name: 'above the table body', x: 30, y: 171 },
+  { name: 'past the last row', x: 30, y: 246 },
+])('getTableBodyEventIndex returns -1 when the pointer is $name', ({ x, y }: Readonly<{ name: string; x: number; y: number }>) => {
   const state = createState()
-
-  const result = getTableBodyEventIndex(state, 500, 197)
-
-  expect(result).toBe(-1)
-})
-
-test('getTableBodyEventIndex should return -1 when pointer is above table body', () => {
-  const state = createState()
-
-  const result = getTableBodyEventIndex(state, 30, 171)
-
-  expect(result).toBe(-1)
-})
-
-test('getTableBodyEventIndex should return -1 when pointer is past the last row', () => {
-  const state = createState()
-
-  const result = getTableBodyEventIndex(state, 30, 246)
-
-  expect(result).toBe(-1)
+  expect(getTableBodyEventIndex(state, x, y)).toBe(-1)
 })
 
 test('getTableBodyEventIndex should add the virtual list offset to the clicked row', () => {

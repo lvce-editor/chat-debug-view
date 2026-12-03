@@ -8,6 +8,7 @@ const assertVisibleTableColumns = (actual: readonly string[], expected: readonly
   }
 }
 
+// Requires the integrated Chat Debug session and its renderer context menu.
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Locator }) => {

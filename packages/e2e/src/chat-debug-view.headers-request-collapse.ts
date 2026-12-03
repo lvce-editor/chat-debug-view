@@ -43,9 +43,8 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   await ChatDebug.selectEventRow(0)
   await Command.execute('ChatDebug.handleInput', 'detailTab', 'headers', false)
 
-  const detailsBottom = Locator('.ChatDebugViewDetailsBottom')
   const requestHeadersHeading = Locator('.ChatDebugViewHeadersSectionHeading[value="requestHeaders"]')
-  const authorizationHeader = detailsBottom.locator('text=Authorization')
+  const authorizationHeader = Locator('.ChatDebugViewDetailsBottom .ChatDebugViewHeadersCellName', { hasText: 'Authorization' })
 
   await expect(requestHeadersHeading).toBeVisible()
   await expect(requestHeadersHeading).toHaveAttribute('aria-expanded', 'true')

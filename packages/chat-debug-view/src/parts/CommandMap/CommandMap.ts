@@ -77,7 +77,7 @@ import * as ToggleTableColumnVisibility from '../ToggleTableColumnVisibility/Tog
 const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess?: boolean): Promise<void> =>
   handleMessagePort(port, commandMap, setAsRendererProcess)
 
-export const commandMap: any = {
+export const commandMap: Readonly<Record<string, (...args: readonly never[]) => unknown>> = {
   'ChatDebug.appendStoredEventForTest': wrapCommand(AppendStoredEventForTest.appendStoredEventForTest),
   'ChatDebug.appendStoredImageAttachmentForTest': wrapCommand(AppendStoredImageAttachmentForTest.appendStoredImageAttachmentForTest),
   'ChatDebug.appendStoredRemovedImageAttachmentForTest': wrapCommand(

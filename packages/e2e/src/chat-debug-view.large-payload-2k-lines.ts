@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.large-payload-2k-lines'
 
+// Requires the integrated Chat Debug session and the event payload fixture rendered by this case.
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, expect, Locator }) => {

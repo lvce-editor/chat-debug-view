@@ -226,13 +226,11 @@ const tokenizeCode = (
     if (supportsBlockComments && appendBlockComment(value, state)) {
       continue
     }
-    if (appendStringToken(value, state)) {
-      continue
-    }
-    if (appendNumericToken(value, state)) {
-      continue
-    }
-    if (appendIdentifierToken(value, state, keywords, isIdentifierStartCharacter, isIdentifierPartCharacter)) {
+    if (
+      appendStringToken(value, state) ||
+      appendNumericToken(value, state) ||
+      appendIdentifierToken(value, state, keywords, isIdentifierStartCharacter, isIdentifierPartCharacter)
+    ) {
       continue
     }
     appendTextCharacter(value, state)
@@ -241,8 +239,8 @@ const tokenizeCode = (
 }
 
 const pushTrimmedSelector = (segments: readonly TokenSegment[], value: string): readonly TokenSegment[] => {
-  const leadingWhitespace = value.match(leadingWhitespaceRegex)?.[0] ?? ''
-  const trailingWhitespace = value.match(trailingWhitespaceRegex)?.[0] ?? ''
+  const leadingWhitespace = leadingWhitespaceRegex.exec(value)?.[0] ?? ''
+  const trailingWhitespace = trailingWhitespaceRegex.exec(value)?.[0] ?? ''
   const trimmed = value.slice(leadingWhitespace.length, value.length - trailingWhitespace.length)
   let result = segments
   result = pushToken(result, TokenText, leadingWhitespace)
@@ -297,10 +295,7 @@ const handleCssDeclarationToken = (value: string, state: MutableTokenizerState):
     state.i++
     return false
   }
-  if (appendNumericToken(value, state)) {
-    return true
-  }
-  if (appendCssIdentifier(value, state)) {
+  if (appendNumericToken(value, state) || appendCssIdentifier(value, state)) {
     return true
   }
   appendTextCharacter(value, state)
@@ -315,10 +310,7 @@ const tokenizeCss = (value: string): readonly TokenSegment[] => {
   let inDeclarationBlock = false
 
   while (state.i < value.length) {
-    if (appendBlockComment(value, state)) {
-      continue
-    }
-    if (appendStringToken(value, state)) {
+    if (appendBlockComment(value, state) || appendStringToken(value, state)) {
       continue
     }
     if (!inDeclarationBlock) {

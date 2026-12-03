@@ -96,10 +96,7 @@ export const getPreviewMessageText = (event: ChatViewEvent): string | undefined 
     return undefined
   }
   const { message } = event
-  if (!message || typeof message !== 'object') {
-    return undefined
-  }
-  if (!Object.hasOwn(message, 'text')) {
+  if (!message || typeof message !== 'object' || !Object.hasOwn(message, 'text')) {
     return undefined
   }
   const { text } = message as { readonly text?: unknown }

@@ -3,15 +3,6 @@ import { getPreviewName } from '../GetPreviewName/GetPreviewName.ts'
 import { hasOwn } from '../HasOwn/HasOwn.ts'
 import { shouldIncludeArguments } from '../ShouldIncludeArguments/ShouldIncludeArguments.ts'
 
-type EventWithRequestEvent = {
-  readonly requestEvent?: unknown
-}
-
-type MergedRequestEvent = ChatViewEvent & {
-  readonly body?: unknown
-  readonly value?: unknown
-}
-
 type MergedRequestPayloadResult =
   | {
       readonly found: false
@@ -28,6 +19,10 @@ type PayloadEvent = {
 }
 
 const getMergedRequestPayloadEvent = (requestEvent: unknown): MergedRequestPayloadResult => {
+  type MergedRequestEvent = ChatViewEvent & {
+    readonly body?: unknown
+    readonly value?: unknown
+  }
   if (!requestEvent || typeof requestEvent !== 'object') {
     return { found: false }
   }
@@ -49,7 +44,7 @@ const getMergedRequestPayloadEvent = (requestEvent: unknown): MergedRequestPaylo
 
 const getPayloadObject = (event: ChatViewEvent, name: string | undefined): PayloadEvent => {
   if (event.type === 'tool-call-started') {
-    return event.args as any
+    return event.args as PayloadEvent
   }
   return {
     ...(name !== undefined && { name }),
@@ -59,6 +54,9 @@ const getPayloadObject = (event: ChatViewEvent, name: string | undefined): Paylo
 }
 
 export const getPayloadEvent = (event: ChatViewEvent): unknown => {
+  type EventWithRequestEvent = {
+    readonly requestEvent?: unknown
+  }
   const { requestEvent } = event as EventWithRequestEvent
 
   const mergedRequestPayloadEvent = getMergedRequestPayloadEvent(requestEvent)

@@ -194,26 +194,33 @@ test('handleInput should clear selected event when event category filter hides a
     ...createDefaultState(),
     events: [
       {
+        eventId: 1,
         path: '/chat',
         sessionId: 'session-1',
+        subType: 'request',
         timestamp: '2026-03-08T00:00:00.000Z',
         type: 'request',
       },
       {
+        eventId: 2,
         name: 'read_file',
         sessionId: 'session-1',
+        subType: 'tool-execution',
         timestamp: '2026-03-08T00:00:01.000Z',
         type: 'tool-execution',
       },
     ],
     selectedEvent: {
+      eventId: 1,
       path: '/chat',
       sessionId: 'session-1',
+      subType: 'request',
       timestamp: '2026-03-08T00:00:00.000Z',
       type: 'request',
     },
+    selectedEventId: 1,
     selectedEventIndex: 0,
-  } as any
+  }
 
   const result = HandleInput.handleInput(state, InputName.EventCategoryFilter, 'tools', false)
 

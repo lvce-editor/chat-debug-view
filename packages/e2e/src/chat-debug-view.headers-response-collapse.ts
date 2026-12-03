@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.headers-response-collapse'
 
+// Requires the integrated Chat Debug view and the session events used in this case.
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
@@ -47,8 +48,10 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
 
   const detailsBottom = Locator('.ChatDebugViewDetailsBottom')
   const responseHeadersHeading = Locator('.ChatDebugViewHeadersSectionHeading[value="responseHeaders"]')
-  const etagHeader = detailsBottom.locator('text=ETag')
-  const responseHeadersInfo = detailsBottom.locator('text=Some headers may not be displayed due to Access-Control-Expose-Headers header.')
+  const etagHeader = Locator('.ChatDebugViewDetailsBottom .ChatDebugViewHeadersCellName', { hasText: 'ETag' })
+  const responseHeadersInfo = Locator('.ChatDebugViewDetailsBottom .ChatDebugViewHeadersSectionInfo', {
+    hasText: 'Some headers may not be displayed due to Access-Control-Expose-Headers header.',
+  })
   const responseHeadersInfoLink = detailsBottom.locator('.ChatDebugViewHeadersSectionInfo a')
 
   await expect(responseHeadersHeading).toBeVisible()

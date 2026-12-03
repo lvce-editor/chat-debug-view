@@ -14,7 +14,7 @@ export const parseChatDebugUri = (uri: string): ParseChatDebugUriResult => {
     }
   }
 
-  const match = uri.match(chatDebugUriPattern)
+  const match = chatDebugUriPattern.exec(uri)
   if (!match) {
     return {
       code: ParseChatDebugUriErrorCode.InvalidUriFormat,
