@@ -64,7 +64,7 @@ export const getPayloadEvent = (event: ChatViewEvent): unknown => {
     return mergedRequestPayloadEvent.value
   }
 
-  if (event && event.type === 'ai-request') {
+  if (event.type === 'ai-request') {
     return event.body
   }
 

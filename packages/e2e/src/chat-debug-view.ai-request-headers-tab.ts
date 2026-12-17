@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'chat-debug-view.ai-request-headers-tab'
 
 export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
-  const sessionId = `e2e-session-ai-request-headers-tab-${Date.now()}`
+  const sessionId = 'e2e-session-ai-request-headers-tab'
   await ChatDebug.open(sessionId)
   const chatDebugView = Locator('.ChatDebugView')
   await expect(chatDebugView).toBeVisible()

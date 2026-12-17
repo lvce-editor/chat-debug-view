@@ -63,5 +63,6 @@ export const test: Test = async ({ ChatDebug, ClipBoard, Command, ContextMenu, e
     ),
   )
 
+  // eslint-disable-next-line e2e/require-assertion-after-last-action -- cleanup: restores the real clipboard, nothing to verify
   await ClipBoard.disableMemoryClipBoard()
 }

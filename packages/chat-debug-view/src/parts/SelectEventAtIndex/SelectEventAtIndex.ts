@@ -1,3 +1,4 @@
+import type { ChatViewEvent } from '../ChatViewEvent/ChatViewEvent.ts'
 import type { ChatDebugViewState } from '../State/ChatDebugViewState.ts'
 import { createDetailTabs } from '../CreateDetailTabs/CreateDetailTabs.ts'
 import { getSelectedDetailTab } from '../GetSelectedDetailTab/GetSelectedDetailTab.ts'
@@ -12,7 +13,7 @@ export const selectEventAtIndex = async (state: ChatDebugViewState, selectedEven
   const { detailTabs, sessionId } = state
   const selectedDetailTab = getSelectedDetailTab(detailTabs)
   const currentEvents = getCurrentEvents(state)
-  const selectedEvent = currentEvents[selectedEventIndex]
+  const selectedEvent = currentEvents[selectedEventIndex] as ChatViewEvent | undefined
   if (!selectedEvent) {
     return {
       ...state,
@@ -37,6 +38,7 @@ export const selectEventAtIndex = async (state: ChatDebugViewState, selectedEven
   })
   const resolvedSelectedEvent = await withPreparedSelectedEventPreview(mergeSelectedEventDetails(selectedEvent, selectedEventDetails))
   const nextState = {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- the viewlet-registry wrapper (wrapCommand/wrapLoadContent) merges the returned state over the latest stored state, same as every other command here
     ...state,
     detailTabs: createDetailTabs(selectedDetailTab, resolvedSelectedEvent),
     previewTextCursorColumnIndex: null,

@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'chat-debug-view.table-row-copy-as-fetch'
 
 export const test: Test = async ({ ChatDebug, ClipBoard, Command, ContextMenu, expect, Locator }) => {
-  const sessionId = `e2e-session-table-row-copy-as-fetch-${Date.now()}`
+  const sessionId = 'e2e-session-table-row-copy-as-fetch'
   await ChatDebug.open(sessionId)
   const chatDebugView = Locator('.ChatDebugView')
   await expect(chatDebugView).toBeVisible()
@@ -67,5 +67,6 @@ export const test: Test = async ({ ChatDebug, ClipBoard, Command, ContextMenu, e
   ),
 })`)
 
+  // eslint-disable-next-line e2e/require-assertion-after-last-action -- cleanup: restores the real clipboard, nothing to verify
   await ClipBoard.disableMemoryClipBoard()
 }

@@ -6,7 +6,7 @@ export const name = 'chat-debug-view.live-updates'
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
-  const sessionId = `e2e-session-live-updates-${Date.now()}`
+  const sessionId = 'e2e-session-live-updates'
   const otherSessionId = `${sessionId}-other`
   const firstEvent = {
     ended: '2026-03-08T00:00:00.250Z',

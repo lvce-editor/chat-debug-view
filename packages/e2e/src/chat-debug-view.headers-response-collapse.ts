@@ -6,7 +6,7 @@ export const name = 'chat-debug-view.headers-response-collapse'
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
-  const sessionId = `e2e-session-headers-response-collapse-${Date.now()}`
+  const sessionId = 'e2e-session-headers-response-collapse'
   await ChatDebug.open(sessionId)
   const chatDebugView = Locator('.ChatDebugView')
   await expect(chatDebugView).toBeVisible()

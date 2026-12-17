@@ -72,14 +72,14 @@ const getMergedRequestResponseEvent = (item: ChatViewEvent, response: ChatViewEv
 
 // TODO maybe chat-tool-worker should return a status code.
 const getToolCallStatus = (response: ChatViewEvent): number => {
-  if (isRecord(response?.toolCallResult) && response.toolCallResult.error) {
+  if (isRecord(response.toolCallResult) && response.toolCallResult.error) {
     return 400
   }
   return 200
 }
 
 const getToolCallSize = (response: ChatViewEvent): number => {
-  if (response && response.size !== undefined) {
+  if (response.size !== undefined) {
     return response.size
   }
   return 0

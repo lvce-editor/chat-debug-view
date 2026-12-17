@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'chat-debug-view.ai-request-response-preview'
 
 export const test: Test = async ({ ChatDebug, expect, Locator }) => {
-  const sessionId = `e2e-session-ai-request-response-preview-${Date.now()}`
+  const sessionId = 'e2e-session-ai-request-response-preview'
   const previewText = 'hello from response text'
 
   await ChatDebug.open(sessionId)

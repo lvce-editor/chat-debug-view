@@ -100,7 +100,7 @@ export const collapseToolExecutionEvents = (events: readonly ChatViewEvent[]): r
   const collapsedEvents: ChatViewEvent[] = []
   for (let i = 0; i < events.length; i++) {
     const event = events[i]
-    const nextEvent = events[i + 1]
+    const nextEvent = events[i + 1] as ChatViewEvent | undefined
     if (nextEvent && isToolExecutionStartedEvent(event) && isToolExecutionFinishedEvent(nextEvent) && isMatchingToolExecutionPair(event, nextEvent)) {
       collapsedEvents.push(mergeToolExecutionEvents(event, nextEvent))
       i++

@@ -6,8 +6,8 @@ const svgMarkup =
   '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" fill="#0b6"/><circle cx="12" cy="12" r="6" fill="#fff"/></svg>'
 
 export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
-  const eventId = Date.now()
-  const sessionId = `e2e-session-chat-attachment-added-svg-preview-${eventId}`
+  const eventId = 1003
+  const sessionId = 'e2e-session-chat-attachment-added-svg-preview'
   await ChatDebug.open(sessionId)
   const locator1 = Locator('.ChatDebugView')
   await expect(locator1).toBeVisible()

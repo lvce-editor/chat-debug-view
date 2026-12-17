@@ -61,9 +61,9 @@ test('toPrettyEvents should preserve merged event timing metadata for the timeli
     type: 'success',
   })
 
-  expect(result?.timestamp).toBe('2026-05-12T10:00:00.000Z')
-  expect(result?.started).toBe('2026-05-12T10:00:00.000Z')
-  expect(result?.ended).toBe('2026-05-12T10:00:00.125Z')
+  expect(result.timestamp).toBe('2026-05-12T10:00:00.000Z')
+  expect(result.started).toBe('2026-05-12T10:00:00.000Z')
+  expect(result.ended).toBe('2026-05-12T10:00:00.125Z')
 })
 
 test('toPrettyEvents should merge matching ai request and ai response events while preserving the request subtype', () => {
@@ -160,7 +160,7 @@ test('toPrettyEvents should keep merged size at zero when response payload is mi
     type: 'success',
   })
 
-  expect(result?.size).toBe(0)
+  expect(result.size).toBe(0)
 })
 
 test('toPrettyEvents should keep unmatched and non ai response events', () => {

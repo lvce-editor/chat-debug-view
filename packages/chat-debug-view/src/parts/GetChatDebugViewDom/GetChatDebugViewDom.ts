@@ -154,7 +154,7 @@ export const getChatDebugViewDom = (
   return [
     {
       childCount: rootChildCount,
-      className: mergeClassNames(ChatDebugView, useDevtoolsLayout ? ChatDebugViewDevtools : ''),
+      className: ChatDebugView,
       onContextMenu: DomEventListenerFunctions.HandleRootContextMenu,
       type: VirtualDomElements.Div,
     },
