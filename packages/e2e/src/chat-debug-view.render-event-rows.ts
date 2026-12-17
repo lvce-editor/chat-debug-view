@@ -5,10 +5,10 @@ export const name = 'chat-debug-view.render-event-rows'
 // Requires the integrated Chat Debug view and the session events used in this case.
 export const skip = 1
 
-export const test: Test = async ({ ChatDebug, Command, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ ChatDebug, expect, FileSystem, Locator, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // act
   await ChatDebug.open2({

@@ -5,7 +5,7 @@ export const name = 'chat-debug-view.table-header-toggle-method'
 // Requires the integrated Chat Debug view and the session events used in this case.
 export const skip = 1
 
-export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, ContextMenu, expect, Locator }) => {
   const sessionId = 'e2e-session-table-header-toggle-method'
   await ChatDebug.open(sessionId)
   const view = Locator('.ChatDebugView')
@@ -26,7 +26,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
 
   const headerCells = Locator('th')
 
-  await Command.execute('ChatDebug.handleHeaderContextMenu', 0, 300)
+  await ChatDebug.handleHeaderContextMenu(0, 300)
   await ContextMenu.selectItem('Method')
 
   await expect(headerCells).toHaveCount(4)
@@ -39,7 +39,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   const hiddenHeaderCell3 = headerCells.nth(3)
   await expect(hiddenHeaderCell3).toHaveText('Time')
 
-  await Command.execute('ChatDebug.handleHeaderContextMenu', 0, 300)
+  await ChatDebug.handleHeaderContextMenu(0, 300)
   await ContextMenu.selectItem('Method')
 
   await expect(headerCells).toHaveCount(5)

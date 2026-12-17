@@ -1,11 +1,11 @@
 const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 const pad2 = (value: number): string => {
-  return value.toString().padStart(2, '0')
+  return String(value).padStart(2, '0')
 }
 
 const pad3 = (value: number): string => {
-  return value.toString().padStart(3, '0')
+  return String(value).padStart(3, '0')
 }
 
 export const formatTimestamp = (date: Readonly<Date>): string => {

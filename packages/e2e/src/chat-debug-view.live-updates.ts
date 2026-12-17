@@ -5,7 +5,7 @@ export const name = 'chat-debug-view.live-updates'
 // Requires the chat storage worker and the IndexedDB session fixture used in this case.
 export const skip = 1
 
-export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, expect, Locator }) => {
   const sessionId = `e2e-session-live-updates-${Date.now()}`
   const otherSessionId = `${sessionId}-other`
   const firstEvent = {
@@ -37,15 +37,15 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
 
   const rows = Locator('.TableBody .TableRow')
 
-  await Command.execute('ChatDebug.appendStoredEventForTest', firstEvent)
+  await ChatDebug.appendStoredEventForTest(firstEvent)
   await expect(rows).toHaveCount(1)
   const firstRow = rows.nth(0)
   await expect(firstRow).toContainText('request')
 
-  await Command.execute('ChatDebug.appendStoredEventForTest', ignoredEvent)
+  await ChatDebug.appendStoredEventForTest(ignoredEvent)
   await expect(rows).toHaveCount(1)
 
-  await Command.execute('ChatDebug.appendStoredEventForTest', secondEvent)
+  await ChatDebug.appendStoredEventForTest(secondEvent)
   await expect(rows).toHaveCount(2)
   const secondRow = rows.nth(1)
   await expect(secondRow).toContainText('response')

@@ -38,7 +38,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   await expect(firstRow).toContainText('request')
   await expect(secondRow).toContainText('response')
 
-  await Command.execute('ChatDebug.handleHeaderContextMenu', 0, 300)
+  await ChatDebug.handleHeaderContextMenu(0, 300)
   await ContextMenu.selectItem('Reset columns')
 
   await expect(firstRow).toContainText('response')

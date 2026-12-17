@@ -5,7 +5,7 @@ export const name = 'chat-debug-view.headers-response-collapse'
 // Requires the integrated Chat Debug view and the session events used in this case.
 export const skip = 1
 
-export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, expect, Locator }) => {
   const sessionId = `e2e-session-headers-response-collapse-${Date.now()}`
   await ChatDebug.open(sessionId)
   const chatDebugView = Locator('.ChatDebugView')
@@ -44,7 +44,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
 
   await ChatDebug.useDevtoolsLayout()
   await ChatDebug.selectEventRow(0)
-  await Command.execute('ChatDebug.handleInput', 'detailTab', 'headers', false)
+  await ChatDebug.handleInput('detailTab', 'headers', false)
 
   const detailsBottom = Locator('.ChatDebugViewDetailsBottom')
   const responseHeadersHeading = Locator('.ChatDebugViewHeadersSectionHeading[value="responseHeaders"]')
@@ -67,13 +67,13 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   await expect(responseHeadersInfoLink).toHaveAttribute('target', '_blank')
   await expect(responseHeadersInfoLink).toHaveAttribute('rel', 'noopener noreferrer')
 
-  await Command.execute('ChatDebug.handleInput', 'toggleHeadersSection', 'responseHeaders', false)
+  await ChatDebug.handleInput('toggleHeadersSection', 'responseHeaders', false)
   await expect(responseHeadersHeading).toHaveAttribute('aria-expanded', 'false')
   await expect(etagHeader).toHaveCount(0)
   await expect(responseHeadersInfo).toHaveCount(0)
   await expect(responseHeadersInfoLink).toHaveCount(0)
 
-  await Command.execute('ChatDebug.handleInput', 'toggleHeadersSection', 'responseHeaders', false)
+  await ChatDebug.handleInput('toggleHeadersSection', 'responseHeaders', false)
   await expect(responseHeadersHeading).toHaveAttribute('aria-expanded', 'true')
   await expect(etagHeader).toHaveCount(1)
   await expect(responseHeadersInfo).toHaveCount(1)

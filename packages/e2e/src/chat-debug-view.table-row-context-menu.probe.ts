@@ -5,7 +5,7 @@ export const name = 'chat-debug-view.table-row-context-menu.probe'
 // Requires the integrated Chat Debug session and its renderer context menu.
 export const skip = 1
 
-export const test: Test = async ({ ChatDebug, ClipBoard, Command, ContextMenu, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, ClipBoard, ContextMenu, expect, Locator }) => {
   // arrange
   const sessionId = 'e2e-session-table-row-context-menu-probe'
   await ChatDebug.open(sessionId)
@@ -35,7 +35,7 @@ export const test: Test = async ({ ChatDebug, ClipBoard, Command, ContextMenu, e
   await ChatDebug.useDevtoolsLayout()
 
   // act
-  await Command.execute('ChatDebug.handleTableBodyContextMenu', 100, 164)
+  await ChatDebug.handleTableBodyContextMenu(100, 164)
 
   // assert
   const menuItems = Locator('.MenuItem')

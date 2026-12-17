@@ -39,7 +39,7 @@ export const test: Test = async ({ ChatDebug, ClipBoard, Command, ContextMenu, e
   await ChatDebug.setEvents(events)
   await ChatDebug.useDevtoolsLayout()
 
-  await Command.execute('ChatDebug.handleTableBodyContextMenu', 100, 164)
+  await ChatDebug.handleTableBodyContextMenu(100, 164)
 
   const menuItems = Locator('.MenuItem')
   await expect(menuItems).toHaveCount(3)

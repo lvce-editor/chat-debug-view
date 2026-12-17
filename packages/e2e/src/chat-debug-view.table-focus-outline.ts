@@ -5,7 +5,7 @@ export const name = 'chat-debug-view.table-focus-outline'
 // Requires the integrated Chat Debug view and the session events used in this case.
 export const skip = 1
 
-export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, expect, Locator }) => {
   const sessionId = 'e2e-session-table-focus-outline'
 
   await ChatDebug.open(sessionId)
@@ -28,7 +28,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   const table = Locator('.Table')
   const tableWrapper = Locator('.TableWrapper')
 
-  await Command.execute('ChatDebug.handleTableFocus')
+  await ChatDebug.handleTableFocus()
 
   await expect(table).toBeFocused()
   await expect(tableWrapper).toHaveAttribute('class', 'TableWrapper FocusOutline')

@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.headers-general-collapse'
 
-export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, expect, Locator }) => {
   const sessionId = `e2e-session-headers-general-collapse-${Date.now()}`
   await ChatDebug.open(sessionId)
   const chatDebugView = Locator('.ChatDebugView')
@@ -41,7 +41,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
 
   await ChatDebug.useDevtoolsLayout()
   await ChatDebug.selectEventRow(0)
-  await Command.execute('ChatDebug.handleInput', 'detailTab', 'headers', false)
+  await ChatDebug.handleInput('detailTab', 'headers', false)
 
   const generalHeading = Locator('.ChatDebugViewHeadersSectionHeading[value="general"]')
   const requestUrl = Locator('.ChatDebugViewDetailsBottom .ChatDebugViewHeadersCellName', { hasText: 'Request URL' })
@@ -50,11 +50,11 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   await expect(generalHeading).toHaveAttribute('aria-expanded', 'true')
   await expect(requestUrl).toHaveCount(1)
 
-  await Command.execute('ChatDebug.handleInput', 'toggleHeadersSection', 'general', false)
+  await ChatDebug.handleInput('toggleHeadersSection', 'general', false)
   await expect(generalHeading).toHaveAttribute('aria-expanded', 'false')
   await expect(requestUrl).toHaveCount(0)
 
-  await Command.execute('ChatDebug.handleInput', 'toggleHeadersSection', 'general', false)
+  await ChatDebug.handleInput('toggleHeadersSection', 'general', false)
   await expect(generalHeading).toHaveAttribute('aria-expanded', 'true')
   await expect(requestUrl).toHaveCount(1)
 }

@@ -5,7 +5,7 @@ export const name = 'chat-debug-view.table-row-open-in-new-tab'
 // Requires the integrated Chat Debug view and the session events used in this case.
 export const skip = 1
 
-export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Locator, Main }) => {
+export const test: Test = async ({ ChatDebug, ContextMenu, expect, Locator, Main }) => {
   const sessionId = `e2e-session-table-row-open-in-new-tab-${Date.now()}`
   await ChatDebug.open(sessionId)
   const chatDebugView = Locator('.ChatDebugView')
@@ -23,7 +23,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   await ChatDebug.setEvents([event])
   await ChatDebug.useDevtoolsLayout()
 
-  await Command.execute('ChatDebug.handleTableBodyContextMenu', 100, 164)
+  await ChatDebug.handleTableBodyContextMenu(100, 164)
 
   const menuItems = Locator('.MenuItem')
   await expect(menuItems).toHaveCount(2)

@@ -32,7 +32,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   const rowCells = Locator('.TableBody .TableRow .TableCell')
 
   // act
-  await Command.execute('ChatDebug.handleHeaderContextMenu', 0, 300)
+  await ChatDebug.handleHeaderContextMenu(0, 300)
 
   // assert
   const menuItems = Locator('.MenuItem')
@@ -62,7 +62,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   assertVisibleTableColumns(savedStateAfterToggle.visibleTableColumns, ['type', 'status'])
 
   // act
-  await Command.execute('ChatDebug.handleHeaderContextMenu', 0, 300)
+  await ChatDebug.handleHeaderContextMenu(0, 300)
   await ContextMenu.selectItem('Reset columns')
 
   // assert
