@@ -6,5 +6,5 @@ export interface AttachmentImagePreview {
 }
 
 export const isAttachmentImagePreview = (value: unknown): value is AttachmentImagePreview => {
-  return typeof value === 'object' && value !== null && (value as AttachmentImagePreview).previewType === 'image'
+  return typeof value === 'object' && value !== null && 'previewType' in value && value.previewType === 'image'
 }

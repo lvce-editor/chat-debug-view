@@ -8,8 +8,11 @@ export const isWriteFilePreview = (value: unknown): value is WriteFilePreview =>
   return (
     typeof value === 'object' &&
     value !== null &&
-    (value as WriteFilePreview).previewType === 'write-file' &&
-    typeof (value as WriteFilePreview).content === 'string' &&
-    typeof (value as WriteFilePreview).uri === 'string'
+    'previewType' in value &&
+    value.previewType === 'write-file' &&
+    'content' in value &&
+    typeof value.content === 'string' &&
+    'uri' in value &&
+    typeof value.uri === 'string'
   )
 }

@@ -8,6 +8,6 @@ export const getRasterImageStats = async (blob: Blob): Promise<string> => {
   try {
     return formatImageStats(bitmap.width, bitmap.height, blob.size)
   } finally {
-    bitmap.close?.()
+    bitmap.close()
   }
 }

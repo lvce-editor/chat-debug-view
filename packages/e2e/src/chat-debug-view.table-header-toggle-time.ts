@@ -26,6 +26,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
 
   const headerCells = Locator('th')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleHeaderContextMenu', 0, 300)
   await ContextMenu.selectItem('Time')
 
@@ -39,6 +40,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   const hiddenHeaderCell3 = headerCells.nth(3)
   await expect(hiddenHeaderCell3).toHaveText('Size')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleHeaderContextMenu', 0, 300)
   await ContextMenu.selectItem('Time')
 

@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'chat-debug-view.write-file-preview-python'
 
 export const test: Test = async ({ ChatDebug, expect, Locator }) => {
-  const sessionId = `e2e-session-write-file-preview-python-${Date.now()}`
+  const sessionId = 'e2e-session-write-file-preview-python'
   await ChatDebug.open(sessionId)
   const locator1 = Locator('.ChatDebugView')
   await expect(locator1).toBeVisible()

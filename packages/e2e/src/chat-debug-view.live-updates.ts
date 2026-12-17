@@ -6,7 +6,7 @@ export const name = 'chat-debug-view.live-updates'
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
-  const sessionId = `e2e-session-live-updates-${Date.now()}`
+  const sessionId = 'e2e-session-live-updates'
   const otherSessionId = `${sessionId}-other`
   const firstEvent = {
     ended: '2026-03-08T00:00:00.250Z',
@@ -37,14 +37,17 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
 
   const rows = Locator('.TableBody .TableRow')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.appendStoredEventForTest', firstEvent)
   await expect(rows).toHaveCount(1)
   const firstRow = rows.nth(0)
   await expect(firstRow).toContainText('request')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.appendStoredEventForTest', ignoredEvent)
   await expect(rows).toHaveCount(1)
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.appendStoredEventForTest', secondEvent)
   await expect(rows).toHaveCount(2)
   const secondRow = rows.nth(1)

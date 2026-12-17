@@ -38,6 +38,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, KeyBoard, Locator
   await expect(table).toHaveAttribute('tabindex', '0')
 
   // act
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleTableFocus')
   await KeyBoard.press('ArrowDown')
 

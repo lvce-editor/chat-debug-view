@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'chat-debug-view.ai-request-headers-tab'
 
 export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
-  const sessionId = `e2e-session-ai-request-headers-tab-${Date.now()}`
+  const sessionId = 'e2e-session-ai-request-headers-tab'
   await ChatDebug.open(sessionId)
   const chatDebugView = Locator('.ChatDebugView')
   await expect(chatDebugView).toBeVisible()
@@ -46,6 +46,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   const detailsBottom = Locator('.ChatDebugViewDetailsBottom')
 
   await expect(headersTab).toBeVisible()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleInput', 'detailTab', 'headers', false)
   await expect(detailsBottom).toContainText('Status Code')
   await expect(detailsBottom).toContainText('304 Not Modified')

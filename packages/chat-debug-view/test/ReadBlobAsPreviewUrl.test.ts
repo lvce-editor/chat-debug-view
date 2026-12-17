@@ -1,7 +1,7 @@
 import { afterEach, expect, jest, test } from '@jest/globals'
 import { readBlobAsPreviewUrl } from '../src/parts/ReadBlobAsPreviewUrl/ReadBlobAsPreviewUrl.ts'
 
-const originalCreateObjectUrl = URL.createObjectURL
+const originalCreateObjectUrl = URL.createObjectURL as typeof URL.createObjectURL | undefined
 const originalFileReaderSync = globalThis.FileReaderSync
 
 afterEach(() => {

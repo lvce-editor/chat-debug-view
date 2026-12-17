@@ -28,6 +28,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   const table = Locator('.Table')
   const tableWrapper = Locator('.TableWrapper')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleTableFocus')
 
   await expect(table).toBeFocused()

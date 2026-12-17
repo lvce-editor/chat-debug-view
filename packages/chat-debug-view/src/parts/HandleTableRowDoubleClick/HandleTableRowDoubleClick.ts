@@ -1,4 +1,5 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import type { ChatViewEvent } from '../ChatViewEvent/ChatViewEvent.ts'
 import type { ChatDebugViewState } from '../State/ChatDebugViewState.ts'
 import { getResponseData } from '../GetResponseEvent/GetResponseEvent.ts'
 import { getTableBodyEventIndex } from '../GetTableBodyEventIndex/GetTableBodyEventIndex.ts'
@@ -13,7 +14,7 @@ export const handleTableRowDoubleClick = async (state: ChatDebugViewState, event
   if (eventIndex === -1) {
     return state
   }
-  const event = getCurrentEvents(state)[eventIndex]
+  const event = getCurrentEvents(state)[eventIndex] as ChatViewEvent | undefined
   if (!event) {
     return state
   }

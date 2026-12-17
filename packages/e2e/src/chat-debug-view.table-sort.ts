@@ -45,8 +45,8 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
 
   await Command.execute('ChatDebug.handleTableHeaderClick', 'type')
 
-  // await expect(rows.nth(0)).toHaveText('request2000ms')
-  // await expect(rows.nth(1)).toHaveText('response2000ms')
+  await expect(firstRow).toContainText('request')
+  await expect(secondRow).toContainText('response')
 
   // await Command.execute('ChatDebug.handleClickTableHeader', 'status')
 

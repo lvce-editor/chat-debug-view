@@ -38,7 +38,7 @@ const getSelectedEventIndex = (state: ChatDebugViewState): number | null => {
     return null
   }
   const filteredEvents = getCurrentEvents(state)
-  const selectedEvent = filteredEvents[selectedEventIndex]
+  const selectedEvent = filteredEvents[selectedEventIndex] as ChatViewEvent | undefined
   if (!selectedEvent) {
     return null
   }
@@ -55,7 +55,7 @@ const getPreservedSelectedEventIndex = (oldState: ChatDebugViewState, newState: 
     return null
   }
   const oldFilteredEvents = getCurrentEvents(oldState)
-  const selectedEvent = oldFilteredEvents[selectedEventIndex]
+  const selectedEvent = oldFilteredEvents[selectedEventIndex] as ChatViewEvent | undefined
   if (!selectedEvent) {
     return null
   }
@@ -200,7 +200,7 @@ const handleToggleHeadersSection: InputHandler = (state, value) => {
   return ToggleHeadersSection.toggleHeadersSection(state, value)
 }
 
-const inputHandlers: Record<string, InputHandler> = {
+const inputHandlers: Record<string, InputHandler | undefined> = {
   [InputName.CloseDetails]: handleCloseDetails,
   [InputName.DetailTab]: handleDetailTab,
   [InputName.EventCategoryFilter]: handleEventCategoryFilter,
