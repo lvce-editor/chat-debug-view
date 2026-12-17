@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.list-files-payload-tab'
 
-export const test: Test = async ({ ChatDebug, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   await ChatDebug.open('e2e-session-list-files-payload-tab')
   const locator1 = Locator('.ChatDebugView')
   await expect(locator1).toBeVisible()
@@ -32,7 +32,8 @@ export const test: Test = async ({ ChatDebug, expect, Locator }) => {
   await ChatDebug.useDevtoolsLayout()
   await ChatDebug.selectEventRow(0)
 
-  await ChatDebug.handleInput('detailTab', 'payload', false)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ChatDebug.handleInput', 'detailTab', 'payload', false)
 
   const detailsBottom = Locator('.ChatDebugViewDetailsBottom .EditorContent')
 

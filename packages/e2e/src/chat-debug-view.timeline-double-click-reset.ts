@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.timeline-double-click-reset'
 
-export const test: Test = async ({ ChatDebug, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   await ChatDebug.open('e2e-session-timeline-double-click-reset')
   const locator1 = Locator('.ChatDebugView')
   await expect(locator1).toBeVisible()
@@ -32,7 +32,8 @@ export const test: Test = async ({ ChatDebug, expect, Locator }) => {
   await expect(locator2).toHaveCount(1)
   await expect(rows).toHaveCount(1)
 
-  await ChatDebug.handleTimelineDoubleClick()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ChatDebug.handleTimelineDoubleClick')
 
   const locator3 = Locator('.ChatDebugViewTimelineBucketSelected')
   await expect(locator3).toHaveCount(0)

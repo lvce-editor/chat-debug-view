@@ -5,7 +5,7 @@ export const name = 'chat-debug-view.read-file-preview'
 // Requires the integrated Chat Debug session and the event payload fixture rendered by this case.
 export const skip = 1
 
-export const test: Test = async ({ ChatDebug, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   const sessionId = 'e2e-session-read-file-preview'
   await ChatDebug.open(sessionId)
   const locator1 = Locator('.ChatDebugView')
@@ -47,7 +47,8 @@ export const test: Test = async ({ ChatDebug, expect, Locator }) => {
   const lineContent1 = lineContents.nth(1)
   await expect(lineContent1).toHaveText('second line')
 
-  await ChatDebug.handlePreviewTextPointerDown(28, 21)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ChatDebug.handlePreviewTextPointerDown', 28, 21)
 
   await expect(cursor).toHaveAttribute('style', 'height: 20px; left: 27px; top: 20px; width: 0px;')
 }

@@ -5,7 +5,7 @@ export const name = 'chat-debug-view.table-accessibility'
 // Requires the integrated Chat Debug view and the session events used in this case.
 export const skip = 1
 
-export const test: Test = async ({ ChatDebug, expect, KeyBoard, Locator }) => {
+export const test: Test = async ({ ChatDebug, Command, expect, KeyBoard, Locator }) => {
   // arrange
   await ChatDebug.open('e2e-session-table-accessibility')
   const locator1 = Locator('.ChatDebugView')
@@ -38,7 +38,8 @@ export const test: Test = async ({ ChatDebug, expect, KeyBoard, Locator }) => {
   await expect(table).toHaveAttribute('tabindex', '0')
 
   // act
-  await ChatDebug.handleTableFocus()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ChatDebug.handleTableFocus')
   await KeyBoard.press('ArrowDown')
 
   // assert

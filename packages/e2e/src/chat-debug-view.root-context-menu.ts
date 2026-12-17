@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.root-context-menu'
 
-export const test: Test = async ({ ChatDebug, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   const sessionId = 'e2e-session-root-context-menu'
   await ChatDebug.open(sessionId)
   const locator1 = Locator('.ChatDebugView')
@@ -20,7 +20,8 @@ export const test: Test = async ({ ChatDebug, expect, Locator }) => {
 
   const root = Locator('.ChatDebugView')
 
-  await ChatDebug.handleRootContextMenu()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ChatDebug.handleRootContextMenu')
 
   await expect(root).toBeVisible()
   const locator2 = Locator('.Menu')

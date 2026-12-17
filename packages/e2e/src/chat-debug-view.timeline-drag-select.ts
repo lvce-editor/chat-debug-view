@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.timeline-drag-select'
 
-export const test: Test = async ({ ChatDebug, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   // arrange
   await ChatDebug.open('e2e-session-timeline-drag-select')
   const locator1 = Locator('.ChatDebugView')
@@ -40,9 +40,12 @@ export const test: Test = async ({ ChatDebug, expect, Locator }) => {
   await expect(locator2).toHaveCount(0)
 
   // act
-  await ChatDebug.handleTimelinePointerDown('', 0, 30)
-  await ChatDebug.handleTimelinePointerMove(30)
-  await ChatDebug.handleTimelinePointerUp(30)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ChatDebug.handleTimelinePointerDown', '', 0, 30)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ChatDebug.handleTimelinePointerMove', 30)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ChatDebug.handleTimelinePointerUp', 30)
 
   // assert
   const locator3 = Locator('.ChatDebugViewTimelineSelectionRange')

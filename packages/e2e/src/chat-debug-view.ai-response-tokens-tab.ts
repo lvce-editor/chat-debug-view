@@ -6,14 +6,15 @@ export const name = 'chat-debug-view.ai-response-tokens-tab'
 // Requires the chat storage worker and the IndexedDB session fixture used in this case.
 export const skip = 1
 
-export const test: Test = async ({ ChatDebug, expect, Locator }) => {
+export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   const sessionId = `e2e-session-ai-response-tokens-tab-${Date.now()}`
   await ChatDebug.open(sessionId)
   const chatDebugView = Locator('.ChatDebugView')
 
   await expect(chatDebugView).toBeVisible()
 
-  await ChatDebug.appendStoredEventForTest({
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ChatDebug.appendStoredEventForTest', {
     eventId: 4,
     headers: {
       'content-type': 'application/json',
@@ -107,7 +108,8 @@ export const test: Test = async ({ ChatDebug, expect, Locator }) => {
   const tokensTab = Locator('.ChatDebugViewDetailsTop [name="tokens"]')
 
   await expect(tokensTab).toHaveCount(1)
-  await ChatDebug.handleInput('detailTab', 'tokens', false)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ChatDebug.handleInput', 'detailTab', 'tokens', false)
 
   const detailsBottom = Locator('.ChatDebugViewDetailsBottom')
 

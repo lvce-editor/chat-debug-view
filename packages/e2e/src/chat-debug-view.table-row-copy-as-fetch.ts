@@ -39,7 +39,8 @@ export const test: Test = async ({ ChatDebug, ClipBoard, Command, ContextMenu, e
   await ChatDebug.setEvents(events)
   await ChatDebug.useDevtoolsLayout()
 
-  await ChatDebug.handleTableBodyContextMenu(100, 164)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ChatDebug.handleTableBodyContextMenu', 100, 164)
 
   const menuItems = Locator('.MenuItem')
   await expect(menuItems).toHaveCount(3)
