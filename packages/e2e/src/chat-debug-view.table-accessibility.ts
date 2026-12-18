@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.table-accessibility'
 
+// Requires the integrated Chat Debug view and the session events used in this case.
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, Command, expect, KeyBoard, Locator }) => {
@@ -37,6 +38,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, KeyBoard, Locator
   await expect(table).toHaveAttribute('tabindex', '0')
 
   // act
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleTableFocus')
   await KeyBoard.press('ArrowDown')
 

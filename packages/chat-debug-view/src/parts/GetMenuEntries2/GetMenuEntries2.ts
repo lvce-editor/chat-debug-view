@@ -10,6 +10,7 @@ export const getMenuEntries2 = (state: ChatDebugViewState, props: ContextMenuPro
   if (props.menuId === MenuChatDebugTableHeader) {
     return getMenuEntriesTableHeader(state)
   }
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- props arrive over RPC from the renderer; unknown menu ids fall through to []
   if (props.menuId === MenuChatDebugTableBody) {
     return getMenuEntriesTableBody(props)
   }

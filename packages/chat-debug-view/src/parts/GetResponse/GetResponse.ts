@@ -1,7 +1,7 @@
 import type { ChatDebugViewState } from '../State/ChatDebugViewState.ts'
 import { getResponseEvent } from '../GetResponseEvent/GetResponseEvent.ts'
 
-export const getResponse = async (state: ChatDebugViewState): Promise<any> => {
+export const getResponse = async (state: ChatDebugViewState): Promise<unknown> => {
   const { selectedEvent } = state
   if (!selectedEvent) {
     return undefined

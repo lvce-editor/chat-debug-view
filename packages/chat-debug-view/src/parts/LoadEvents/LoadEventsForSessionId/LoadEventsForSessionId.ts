@@ -12,6 +12,7 @@ export const loadEventsForSessionId = async (state: ChatDebugViewState, sessionI
   if (result.type === 'error') {
     return applyVirtualTableState(
       getStateWithTimelineInfo({
+        // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- the viewlet-registry wrapper (wrapCommand/wrapLoadContent) merges the returned state over the latest stored state, same as every other command here
         ...state,
         errorMessage: getFailedToLoadMessage(sessionId, result.error),
         events: [],
@@ -28,6 +29,7 @@ export const loadEventsForSessionId = async (state: ChatDebugViewState, sessionI
   if (events.length === 0) {
     return applyVirtualTableState(
       getStateWithTimelineInfo({
+        // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- the viewlet-registry wrapper (wrapCommand/wrapLoadContent) merges the returned state over the latest stored state, same as every other command here
         ...state,
         errorMessage: getSessionNotFoundMessage(sessionId),
         events: [],
@@ -41,6 +43,7 @@ export const loadEventsForSessionId = async (state: ChatDebugViewState, sessionI
   }
 
   const nextState = getStateWithTimelineInfo({
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- the viewlet-registry wrapper (wrapCommand/wrapLoadContent) merges the returned state over the latest stored state, same as every other command here
     ...state,
     errorMessage: '',
     events,

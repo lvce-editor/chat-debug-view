@@ -34,7 +34,7 @@ export const restoreSelectedEvent = async (state: ChatDebugViewState): Promise<C
     }
   }
   const selectedEvent = currentEvents[selectedEventIndex]
-  if (!selectedEvent || typeof selectedEvent.eventId !== 'number') {
+  if (typeof selectedEvent.eventId !== 'number') {
     return {
       ...state,
       previewTextCursorColumnIndex: null,
@@ -54,6 +54,7 @@ export const restoreSelectedEvent = async (state: ChatDebugViewState): Promise<C
   })
   const resolvedSelectedEvent = await withPreparedSelectedEventPreview(mergeSelectedEventDetails(selectedEvent, selectedEventDetails))
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- the viewlet-registry wrapper (wrapCommand/wrapLoadContent) merges the returned state over the latest stored state, same as every other command here
     ...state,
     previewTextCursorColumnIndex: null,
     previewTextCursorRowIndex: null,

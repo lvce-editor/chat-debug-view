@@ -13,16 +13,20 @@ import { isRecord } from '../IsRecord/IsRecord.ts'
 import * as UiStrings from '../UiStrings/UiStrings.ts'
 import { isWriteFilePreview } from '../WriteFilePreview/WriteFilePreview.ts'
 
+interface PreviewOptions {
+  readonly previewTextCursor?: PreviewTextCursor | null | undefined
+  readonly selectedEvent?: ChatViewEvent | null | undefined
+  readonly virtualization?: TextNodeVirtualizationOptions | undefined
+}
+
 const getTextEvent = (
   previewEvent: string,
-  selectedEvent?: ChatViewEvent | null,
-  previewTextCursor?: PreviewTextCursor | null,
-  virtualization?: TextNodeVirtualizationOptions,
+  { previewTextCursor = null, selectedEvent, virtualization }: PreviewOptions = {},
 ): readonly VirtualDomNode[] => {
   const isInvalidImageMessage = previewEvent === UiStrings.ImageCouldNotBeLoaded
   const isChatMessageUpdatedPreview = !!selectedEvent && isChatMessageUpdatedEvent(selectedEvent)
   const showLineNumbers = !isInvalidImageMessage && !isChatMessageUpdatedPreview
-  return getTextNode(previewEvent, showLineNumbers, showLineNumbers ? (previewTextCursor ?? null) : null, undefined, virtualization)
+  return getTextNode(previewEvent, { cursor: showLineNumbers ? previewTextCursor : null, showLineNumbers, virtualization })
 }
 
 const isOpenAiRequestPreviewEvent = (previewEvent: unknown): previewEvent is SelectedEventDetailsOpenAiRequestResponse => {
@@ -37,20 +41,18 @@ const isOpenAiRequestPreviewEvent = (previewEvent: unknown): previewEvent is Sel
 
 export const getPreviewEventNodes = (
   previewEvent: unknown,
-  selectedEvent?: ChatViewEvent | null,
-  previewTextCursor?: PreviewTextCursor | null,
-  virtualization?: TextNodeVirtualizationOptions,
+  { previewTextCursor = null, selectedEvent, virtualization }: PreviewOptions = {},
 ): readonly VirtualDomNode[] => {
   if (isOpenAiRequestPreviewEvent(previewEvent)) {
     return getTextEvent(previewEvent.endValue.value.output_text)
   }
   if (typeof previewEvent === 'string') {
-    return getTextEvent(previewEvent, selectedEvent, previewTextCursor, virtualization)
+    return getTextEvent(previewEvent, { previewTextCursor, selectedEvent, virtualization })
   }
   if (isWriteFilePreview(previewEvent)) {
     const language = getLanguageFromFileExtension(previewEvent.uri)
     const tokenSegments = language ? getSyntaxHighlightTokens(previewEvent.content, language) : undefined
-    return getTextNode(previewEvent.content, true, previewTextCursor ?? null, tokenSegments, virtualization)
+    return getTextNode(previewEvent.content, { cursor: previewTextCursor, showLineNumbers: true, tokenSegments, virtualization })
   }
   if (previewEvent === undefined) {
     return []

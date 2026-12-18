@@ -13,6 +13,7 @@ export const create = (
   height: number,
   platform: number,
   assetDir: string,
+  // eslint-disable-next-line unicorn/prefer-options-parameter -- The workbench uses the positional ChatDebug.create RPC signature.
   sessionId = '',
   databaseName = 'lvce-chat-view-sessions',
   dataBaseVersion = 2,

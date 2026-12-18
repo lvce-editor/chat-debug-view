@@ -32,6 +32,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   await expect(locator2).toHaveCount(1)
   await expect(rows).toHaveCount(1)
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleTimelineDoubleClick')
 
   const locator3 = Locator('.ChatDebugViewTimelineBucketSelected')

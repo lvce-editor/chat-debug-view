@@ -87,10 +87,12 @@ test('getPreviewEventNodes should render invalid image fallback text without lin
 
 test('getPreviewEventNodes should render chat-message-updated preview text without line numbers', () => {
   const result = getPreviewEventNodes('first line\nsecond line', {
-    eventId: 1,
-    subType: 'chat-message-updated',
-    text: 'first line\nsecond line',
-    type: 'chat-message-updated',
+    selectedEvent: {
+      eventId: 1,
+      subType: 'chat-message-updated',
+      text: 'first line\nsecond line',
+      type: 'chat-message-updated',
+    },
   }) as readonly {
     readonly childCount?: number
     readonly className?: string
@@ -239,9 +241,11 @@ test('getPreviewEventNodes should render preview text in an editor shell', () =>
 })
 
 test('getPreviewEventNodes should render a positioned cursor for numbered text previews', () => {
-  const result = getPreviewEventNodes('first line\nsecond line', undefined, {
-    columnIndex: 3,
-    rowIndex: 1,
+  const result = getPreviewEventNodes('first line\nsecond line', {
+    previewTextCursor: {
+      columnIndex: 3,
+      rowIndex: 1,
+    },
   }) as readonly {
     readonly childCount?: number
     readonly className?: string
@@ -263,10 +267,13 @@ test('getPreviewEventNodes should render a positioned cursor for numbered text p
 })
 
 test('getPreviewEventNodes should virtualize plain text preview lines', () => {
-  const result = getPreviewEventNodes('line 1\nline 2\nline 3\nline 4', undefined, null, {
-    endLineY: 3,
-    showScrollBar: true,
-    startLineY: 1,
+  const result = getPreviewEventNodes('line 1\nline 2\nline 3\nline 4', {
+    previewTextCursor: null,
+    virtualization: {
+      endLineY: 3,
+      showScrollBar: true,
+      startLineY: 1,
+    },
   }) as readonly {
     readonly childCount?: number
     readonly className?: string
@@ -313,12 +320,13 @@ test('getPreviewEventNodes should virtualize write file preview lines', () => {
       previewType: 'write-file',
       uri: 'file:///workspace/example.js',
     },
-    undefined,
-    null,
     {
-      endLineY: 4,
-      showScrollBar: true,
-      startLineY: 2,
+      previewTextCursor: null,
+      virtualization: {
+        endLineY: 4,
+        showScrollBar: true,
+        startLineY: 2,
+      },
     },
   ) as readonly {
     readonly className?: string

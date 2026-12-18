@@ -81,12 +81,16 @@ export interface TextNodeVirtualizationOptions {
   readonly startLineY: number
 }
 
+interface TextNodeOptions {
+  readonly cursor?: PreviewTextCursor | null
+  readonly showLineNumbers?: boolean
+  readonly tokenSegments?: readonly TokenSegment[] | undefined
+  readonly virtualization?: TextNodeVirtualizationOptions | undefined
+}
+
 export const getTextNode = (
   value: string,
-  showLineNumbers = true,
-  cursor: PreviewTextCursor | null = null,
-  tokenSegments?: readonly TokenSegment[],
-  virtualization?: TextNodeVirtualizationOptions,
+  { cursor = null, showLineNumbers = true, tokenSegments, virtualization }: TextNodeOptions = {},
 ): readonly VirtualDomNode[] => {
   const lineData = getLineData(value, tokenSegments)
   if (virtualization) {

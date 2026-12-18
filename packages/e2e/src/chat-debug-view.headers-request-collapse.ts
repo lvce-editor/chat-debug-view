@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'chat-debug-view.headers-request-collapse'
 
 export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
-  const sessionId = `e2e-session-headers-request-collapse-${Date.now()}`
+  const sessionId = 'e2e-session-headers-request-collapse'
   await ChatDebug.open(sessionId)
   const chatDebugView = Locator('.ChatDebugView')
   await expect(chatDebugView).toBeVisible()
@@ -41,20 +41,22 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
 
   await ChatDebug.useDevtoolsLayout()
   await ChatDebug.selectEventRow(0)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleInput', 'detailTab', 'headers', false)
 
-  const detailsBottom = Locator('.ChatDebugViewDetailsBottom')
   const requestHeadersHeading = Locator('.ChatDebugViewHeadersSectionHeading[value="requestHeaders"]')
-  const authorizationHeader = detailsBottom.locator('text=Authorization')
+  const authorizationHeader = Locator('.ChatDebugViewDetailsBottom .ChatDebugViewHeadersCellName', { hasText: 'Authorization' })
 
   await expect(requestHeadersHeading).toBeVisible()
   await expect(requestHeadersHeading).toHaveAttribute('aria-expanded', 'true')
   await expect(authorizationHeader).toHaveCount(1)
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleInput', 'toggleHeadersSection', 'requestHeaders', false)
   await expect(requestHeadersHeading).toHaveAttribute('aria-expanded', 'false')
   await expect(authorizationHeader).toHaveCount(0)
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleInput', 'toggleHeadersSection', 'requestHeaders', false)
   await expect(requestHeadersHeading).toHaveAttribute('aria-expanded', 'true')
   await expect(authorizationHeader).toHaveCount(1)

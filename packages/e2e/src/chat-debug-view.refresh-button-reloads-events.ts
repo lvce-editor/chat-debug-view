@@ -2,11 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.refresh-button-reloads-events'
 
+// Requires the chat storage worker and the IndexedDB session fixture used in this case.
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, expect, Locator }) => {
   // arrange
-  const sessionId = `e2e-session-refresh-button-reloads-events-${Date.now()}`
+  const sessionId = 'e2e-session-refresh-button-reloads-events'
   const initialEvent = {
     ended: '2026-03-08T00:00:00.250Z',
     sessionId,

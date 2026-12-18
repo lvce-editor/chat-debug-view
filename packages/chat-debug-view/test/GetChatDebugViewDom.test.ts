@@ -270,7 +270,7 @@ test('getChatDebugViewDom should place the filter row before the main pane in de
   expect(filterRowIndex).toBeGreaterThan(-1)
   expect(quickFilterGroupIndex).toBeGreaterThan(filterRowIndex)
   expect(emptyStateIndex).toBeGreaterThan(quickFilterGroupIndex)
-  expect(filterRow?.type).toBe(VirtualDomElements.Search)
+  expect(filterRow.type).toBe(VirtualDomElements.Search)
   expect(searchField).toEqual(
     expect.objectContaining({
       childCount: 1,

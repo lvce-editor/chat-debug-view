@@ -42,9 +42,12 @@ test('getPreviewContentNodes should derive preview nodes from the selected event
   const result = getPreviewContentNodes([], selectedEvent, 2, 4)
 
   expect(result).toEqual(
-    getPreviewEventNodes(getPreviewEvent(selectedEvent), selectedEvent, {
-      columnIndex: 4,
-      rowIndex: 2,
+    getPreviewEventNodes(getPreviewEvent(selectedEvent), {
+      previewTextCursor: {
+        columnIndex: 4,
+        rowIndex: 2,
+      },
+      selectedEvent,
     }),
   )
 })

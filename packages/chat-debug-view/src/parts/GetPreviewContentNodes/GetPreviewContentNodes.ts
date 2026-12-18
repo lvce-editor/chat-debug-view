@@ -17,15 +17,15 @@ export const getPreviewContentNodes = (
   if (selectedEvent === null) {
     return []
   }
-  return getPreviewEventNodes(
-    getPreviewEvent(selectedEvent),
+  return getPreviewEventNodes(getPreviewEvent(selectedEvent), {
+    previewTextCursor:
+      previewTextCursorRowIndex === null || previewTextCursorColumnIndex === null
+        ? null
+        : {
+            columnIndex: previewTextCursorColumnIndex,
+            rowIndex: previewTextCursorRowIndex,
+          },
     selectedEvent,
-    previewTextCursorRowIndex === null || previewTextCursorColumnIndex === null
-      ? null
-      : {
-          columnIndex: previewTextCursorColumnIndex,
-          rowIndex: previewTextCursorRowIndex,
-        },
     virtualization,
-  )
+  })
 }

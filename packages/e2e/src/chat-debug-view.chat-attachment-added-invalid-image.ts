@@ -4,8 +4,8 @@ export const name = 'chat-debug-view.chat-attachment-added-invalid-image'
 
 export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   // arrange
-  const eventId = Date.now()
-  const sessionId = `e2e-session-chat-attachment-added-invalid-image-${eventId}`
+  const eventId = 1001
+  const sessionId = 'e2e-session-chat-attachment-added-invalid-image'
   await ChatDebug.open(sessionId)
   const locator1 = Locator('.ChatDebugView')
   await expect(locator1).toBeVisible()

@@ -40,8 +40,11 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   await expect(locator2).toHaveCount(0)
 
   // act
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleTimelinePointerDown', '', 0, 30)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleTimelinePointerMove', 30)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleTimelinePointerUp', 30)
 
   // assert

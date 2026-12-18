@@ -5,11 +5,10 @@ const selectedEventPreviewSymbol = Symbol('selectedEventPreview')
 
 type SelectedEventPreviewValue = AttachmentImagePreview | string | undefined
 
-type ChatViewEventWithPreview = ChatViewEvent & {
-  readonly [selectedEventPreviewSymbol]?: SelectedEventPreviewValue
-}
-
 export const getSelectedEventPreview = (event: ChatViewEvent): SelectedEventPreviewValue => {
+  type ChatViewEventWithPreview = ChatViewEvent & {
+    readonly [selectedEventPreviewSymbol]?: SelectedEventPreviewValue
+  }
   return (event as ChatViewEventWithPreview)[selectedEventPreviewSymbol]
 }
 

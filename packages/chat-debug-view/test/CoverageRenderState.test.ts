@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { ViewletCommand } from '@lvce-editor/constants'
 import * as ApplyRender from '../src/parts/ApplyRender/ApplyRender.ts'
 import * as Create from '../src/parts/Create/Create.ts'
@@ -12,6 +12,10 @@ import { rerender } from '../src/parts/Rerender/Rerender.ts'
 import { setEvents } from '../src/parts/SetEvents/SetEvents.ts'
 import * as ChatDebugViewStates from '../src/parts/State/ChatDebugViewStates.ts'
 import { createDefaultState } from '../src/parts/State/CreateDefaultState.ts'
+
+beforeEach(() => {
+  ChatDebugViewStates.clear()
+})
 
 test('applyRender should return an empty array when there are no diff items', () => {
   const state = {

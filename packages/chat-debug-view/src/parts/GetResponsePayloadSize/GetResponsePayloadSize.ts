@@ -29,12 +29,13 @@ const getPayloadText = (payload: unknown): string => {
   if (typeof payload === 'string') {
     return payload
   }
-  const serialized = JSON.stringify(payload)
+  // JSON.stringify returns undefined for functions and symbols
+  const serialized = JSON.stringify(payload) as string | undefined
   return serialized ?? ''
 }
 
 export const getResponsePayloadSize = (event: ChatViewEvent): number => {
-  if (event && typeof event.size === 'number' && event.size > 0) {
+  if (typeof event.size === 'number' && event.size > 0) {
     return event.size
   }
   const payload = getResponsePayload(event)

@@ -9,6 +9,7 @@ export const setSessionId = async (state: ChatDebugViewState, sessionId: string)
   await registerUpdateListener(sessionId, HandleStorageWorkerUpdate.rpcId, state.uid)
   if (result.type === 'error') {
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- the viewlet-registry wrapper (wrapCommand/wrapLoadContent) merges the returned state over the latest stored state, same as every other command here
       ...state,
       errorMessage: getFailedToLoadMessage(sessionId, result.error),
       events: [],
@@ -26,6 +27,7 @@ export const setSessionId = async (state: ChatDebugViewState, sessionId: string)
   }
   const { events } = result
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- the viewlet-registry wrapper (wrapCommand/wrapLoadContent) merges the returned state over the latest stored state, same as every other command here
     ...state,
     errorMessage: '',
     events,

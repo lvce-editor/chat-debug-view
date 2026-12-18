@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.table-focus-outline'
 
+// Requires the integrated Chat Debug view and the session events used in this case.
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
@@ -27,6 +28,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   const table = Locator('.Table')
   const tableWrapper = Locator('.TableWrapper')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleTableFocus')
 
   await expect(table).toBeFocused()

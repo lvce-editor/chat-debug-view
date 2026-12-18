@@ -74,17 +74,17 @@ export const getDevtoolsDom = (
           showScrollBar: previewVirtualization.showScrollBar,
           startLineY: previewVirtualization.startLineY,
         }
-  const previewEventNodes = getPreviewEventNodes(
-    previewEvent,
+  const previewEventNodes = getPreviewEventNodes(previewEvent, {
+    previewTextCursor:
+      previewTextCursorRowIndex === null || previewTextCursorColumnIndex === null
+        ? null
+        : {
+            columnIndex: previewTextCursorColumnIndex,
+            rowIndex: previewTextCursorRowIndex,
+          },
     selectedEvent,
-    previewTextCursorRowIndex === null || previewTextCursorColumnIndex === null
-      ? null
-      : {
-          columnIndex: previewTextCursorColumnIndex,
-          rowIndex: previewTextCursorRowIndex,
-        },
-    previewVirtualizationOptions,
-  )
+    virtualization: previewVirtualizationOptions,
+  })
   const payloadEventNodes = selectedEvent ? getEventNode(getPayloadEvent(selectedEvent)) : []
   const responseEventNodes = selectedEvent ? getEventNode(getResponseEvent(selectedEvent)) : []
   const hasSelectedEvent = !!selectedEvent

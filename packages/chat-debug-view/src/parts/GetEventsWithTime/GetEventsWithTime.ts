@@ -7,11 +7,12 @@ export interface EventWithTime {
 }
 
 export const getEventsWithTime = (events: readonly ChatViewEvent[]): readonly EventWithTime[] => {
-  return events.flatMap((event) => {
+  const eventsWithTime: EventWithTime[] = []
+  for (const event of events) {
     const time = getEventTime(event)
-    if (time === undefined) {
-      return []
+    if (time !== undefined) {
+      eventsWithTime.push({ event, time })
     }
-    return [{ event, time }]
-  })
+  }
+  return eventsWithTime
 }

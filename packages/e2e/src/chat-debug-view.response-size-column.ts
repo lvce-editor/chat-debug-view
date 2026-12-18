@@ -40,8 +40,8 @@ export const test: Test = async ({ ChatDebug, expect, Locator }) => {
 
   const firstRow = rows.nth(0)
   const secondRow = rows.nth(1)
-  const firstRowSizeCell = Locator('.TableBody .TableRow:nth-child(1) .ChatDebugViewCellSize')
-  const secondRowSizeCell = Locator('.TableBody .TableRow:nth-child(2) .ChatDebugViewCellSize')
+  const firstRowSizeCell = Locator('.TableBody .TableRow[data-index="0"] .ChatDebugViewCellSize')
+  const secondRowSizeCell = Locator('.TableBody .TableRow[data-index="1"] .ChatDebugViewCellSize')
 
   await expect(firstRow).toContainText('request')
   await expect(firstRowSizeCell).toHaveText('0 B')

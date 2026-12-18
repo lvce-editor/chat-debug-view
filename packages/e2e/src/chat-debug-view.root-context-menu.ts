@@ -20,6 +20,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
 
   const root = Locator('.ChatDebugView')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleRootContextMenu')
 
   await expect(root).toBeVisible()

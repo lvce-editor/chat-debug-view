@@ -4,7 +4,10 @@ import type { DevtoolsRow } from '../src/parts/DevtoolsRow/DevtoolsRow.ts'
 import * as GetDevtoolsRows from '../src/parts/GetDevtoolsRows/GetDevtoolsRows.ts'
 import * as TableColumn from '../src/parts/TableColumn/TableColumn.ts'
 
-const createRow = (event: Readonly<Record<string, unknown>>, index = 0, overrides: Readonly<Partial<DevtoolsRow>> = {}): DevtoolsRow => {
+const createRow = (
+  event: Readonly<Record<string, unknown>>,
+  { index = 0, overrides = {} }: Readonly<{ index?: number; overrides?: Readonly<Partial<DevtoolsRow>> }> = {},
+): DevtoolsRow => {
   return {
     event: event as DevtoolsRow['event'],
     index,
@@ -142,7 +145,7 @@ test('getDevtoolsRows should keep tool execution labels stable when a top-level 
     },
   ]
 
-  const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0], 0, { isErrorStatus: true })])
+  const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0], { index: 0, overrides: { isErrorStatus: true } })])
 
   expect(result).toEqual([
     {
@@ -197,7 +200,7 @@ test('getDevtoolsRows should render 400 status when tool error is nested in resu
     },
   ]
 
-  const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0], 0, { isErrorStatus: true })])
+  const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0], { index: 0, overrides: { isErrorStatus: true } })])
 
   expect(result).toEqual([
     {
@@ -252,7 +255,7 @@ test('getDevtoolsRows should add odd and even row classes to table rows', () => 
     },
   ]
 
-  const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0]), createRow(events[1], 1)])
+  const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0]), createRow(events[1], { index: 1 })])
 
   expect(result).toEqual([
     {
@@ -441,7 +444,7 @@ test('getDevtoolsRows should preserve row parity and selection for a virtualized
   ]
 
   const result = GetDevtoolsRows.getDevtoolsRows(
-    [createRow(events[0], 2), createRow(events[1], 3, { isEven: true, isSelected: true })],
+    [createRow(events[0], { index: 2 }), createRow(events[1], { index: 3, overrides: { isEven: true, isSelected: true } })],
     TableColumn.defaultVisibleTableColumns,
   )
 

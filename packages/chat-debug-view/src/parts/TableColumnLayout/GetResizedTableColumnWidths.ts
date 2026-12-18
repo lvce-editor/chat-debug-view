@@ -11,8 +11,7 @@ export const getResizedTableColumnWidths = (
   resizerDownId: number,
 ): readonly TableColumn.TableColumn[] => {
   const clampedTableWidth = clampTableWidth(state, state.tableWidth)
-  const layout = getTableColumnLayout(clampedTableWidth, visibleTableColumns, tableColumns)
-  const { visibleColumns, visibleColumnWidths } = layout
+  const { visibleColumns, visibleColumnWidths } = getTableColumnLayout(clampedTableWidth, visibleTableColumns, tableColumns)
   if (resizerDownId < 1 || resizerDownId >= visibleColumns.length) {
     return tableColumns
   }

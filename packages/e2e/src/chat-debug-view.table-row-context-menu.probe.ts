@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.table-row-context-menu.probe'
 
+// Requires the integrated Chat Debug session and its renderer context menu.
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, ClipBoard, Command, ContextMenu, expect, Locator }) => {
@@ -34,6 +35,7 @@ export const test: Test = async ({ ChatDebug, ClipBoard, Command, ContextMenu, e
   await ChatDebug.useDevtoolsLayout()
 
   // act
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleTableBodyContextMenu', 100, 164)
 
   // assert
@@ -61,5 +63,6 @@ export const test: Test = async ({ ChatDebug, ClipBoard, Command, ContextMenu, e
     ),
   )
 
+  // eslint-disable-next-line e2e/require-assertion-after-last-action -- cleanup: restores the real clipboard, nothing to verify
   await ClipBoard.disableMemoryClipBoard()
 }

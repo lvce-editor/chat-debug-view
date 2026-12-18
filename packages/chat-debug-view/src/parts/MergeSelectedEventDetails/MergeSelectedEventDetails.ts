@@ -1,6 +1,6 @@
 import type { ChatViewEvent } from '../ChatViewEvent/ChatViewEvent.ts'
 
-export const mergeSelectedEventDetails = (selectedEvent: ChatViewEvent, selectedEventDetails: ChatViewEvent | null): ChatViewEvent => {
+export const mergeSelectedEventDetails = (selectedEvent: ChatViewEvent, selectedEventDetails: Partial<ChatViewEvent> | null): ChatViewEvent => {
   if (!selectedEventDetails) {
     return selectedEvent
   }

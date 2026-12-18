@@ -4,17 +4,11 @@ import { isRecord } from '../IsRecord/IsRecord.ts'
 import { isToolEvent } from '../IsToolEvent/IsToolEvent.ts'
 
 export const hasErrorStatus = (event: ChatViewEvent): boolean => {
-  if (event.type === 'error') {
-    return true
-  }
-  if (event.success === false || event.ok === false) {
+  if (event.type === 'error' || event.success === false || event.ok === false) {
     return true
   }
   const { status } = event
-  if (status === 'error') {
-    return true
-  }
-  if (isErrorStatusCode(status)) {
+  if (status === 'error' || isErrorStatusCode(status)) {
     return true
   }
   const { result } = event

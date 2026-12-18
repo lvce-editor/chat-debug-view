@@ -8,9 +8,9 @@ import { hasTokenUsageDetails } from '../HasTokenUsageDetails/HasTokenUsageDetai
 import * as InputName from '../InputName/InputName.ts'
 
 export const createDetailTabs = (selectedDetailTab = InputName.Response, event?: ChatViewEvent | null): readonly DetailTab[] => {
-  const hasHeadersTab = event ? hasHeadersDetails(event) : false
-  const hasTokensTab = event ? hasTokenUsageDetails(event) : false
-  const hasTimingTab = event ? hasTimingDetails(event) : true
+  const hasHeadersTab = !!event && hasHeadersDetails(event)
+  const hasTokensTab = !!event && hasTokenUsageDetails(event)
+  const hasTimingTab = !event || hasTimingDetails(event)
   const safeSelectedDetailTab = GetSafeSelectedDetailTab.getSafeSelectedDetailTab(selectedDetailTab)
   let normalizedSelectedDetailTab = safeSelectedDetailTab
   if (!hasHeadersTab && normalizedSelectedDetailTab === InputName.Headers) {

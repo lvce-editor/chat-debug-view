@@ -73,10 +73,11 @@ const mergeRequestResponseEvents = (startedEvent: ChatViewEvent, finishedEvent: 
 }
 
 const isMatchingRequestResponsePair = (startedEvent: ChatViewEvent, finishedEvent: ChatViewEvent): boolean => {
-  if (!requestEventTypes.has(startedEvent.type) || !responseEventTypes.has(finishedEvent.type)) {
-    return false
-  }
-  if (startedEvent.sessionId !== finishedEvent.sessionId) {
+  if (
+    !requestEventTypes.has(startedEvent.type) ||
+    !responseEventTypes.has(finishedEvent.type) ||
+    startedEvent.sessionId !== finishedEvent.sessionId
+  ) {
     return false
   }
   const startedPairId = getPairId(startedEvent)
@@ -99,7 +100,7 @@ export const collapseToolExecutionEvents = (events: readonly ChatViewEvent[]): r
   const collapsedEvents: ChatViewEvent[] = []
   for (let i = 0; i < events.length; i++) {
     const event = events[i]
-    const nextEvent = events[i + 1]
+    const nextEvent = events[i + 1] as ChatViewEvent | undefined
     if (nextEvent && isToolExecutionStartedEvent(event) && isToolExecutionFinishedEvent(nextEvent) && isMatchingToolExecutionPair(event, nextEvent)) {
       collapsedEvents.push(mergeToolExecutionEvents(event, nextEvent))
       i++

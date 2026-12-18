@@ -1,3 +1,4 @@
+import type { ChatViewEvent } from '../../ChatViewEvent/ChatViewEvent.ts'
 import type { ChatDebugViewState } from '../../State/ChatDebugViewState.ts'
 import { getCurrentEvents } from '../GetCurrentEvents/GetCurrentEvents.ts'
 import { getEventIndexByStableId } from '../GetEventIndexByStableId/GetEventIndexByStableId.ts'
@@ -8,7 +9,7 @@ export const getPreservedSelectedEventIndex = (oldState: ChatDebugViewState, new
     return null
   }
   const oldFilteredEvents = getCurrentEvents(oldState)
-  const selectedEvent = oldFilteredEvents[selectedEventIndex]
+  const selectedEvent = oldFilteredEvents[selectedEventIndex] as ChatViewEvent | undefined
   if (!selectedEvent) {
     return null
   }

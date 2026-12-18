@@ -3,7 +3,8 @@ import type { ChatViewEvent } from '../ChatViewEvent/ChatViewEvent.ts'
 import type { ListChatViewEventsResult } from '../ListChatViewEventsResult/ListChatViewEventsResult.ts'
 
 export const appendEvent = async (event: ChatViewEvent): Promise<void> => {
-  return ChatStorageWorker.invoke('ChatStorage.appendEvent', event) as Promise<void>
+  // The debug view sends diagnostic events outside the registry's event union.
+  return ChatStorageWorker.appendEvent(event as unknown as Parameters<typeof ChatStorageWorker.appendEvent>[0])
 }
 
 export const listChatViewEvents = async (sessionId: string): Promise<ListChatViewEventsResult> => {

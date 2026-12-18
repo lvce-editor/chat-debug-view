@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.table-header-toggle-status'
 
+// Requires the integrated Chat Debug view and the session events used in this case.
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Locator }) => {
@@ -25,6 +26,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
 
   const headerCells = Locator('th')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleHeaderContextMenu', 0, 300)
   await ContextMenu.selectItem('Status')
 
@@ -38,6 +40,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   const hiddenHeaderCell3 = headerCells.nth(3)
   await expect(hiddenHeaderCell3).toHaveText('Time')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleHeaderContextMenu', 0, 300)
   await ContextMenu.selectItem('Status')
 

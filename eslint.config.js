@@ -1,14 +1,13 @@
 import { defineConfig } from 'eslint/config'
 import * as config from '@lvce-editor/eslint-config'
 import * as tsconfig from '@lvce-editor/eslint-plugin-tsconfig'
-import * as regex from '@lvce-editor/eslint-plugin-regex'
 
 export default defineConfig([
   ...config.default,
   ...config.recommendedVirtualDom,
   ...config.recommendedActions,
   ...tsconfig.default,
-  ...regex.default,
+  ...config.recommendedRegex,
   {
     files: ['packages/chat-debug-view/{src,test}/**/*.ts'],
     rules: {
@@ -33,6 +32,8 @@ export default defineConfig([
   {
     files: ['packages/e2e/**/*.ts'],
     rules: {
+      // Test API fixtures from @lvce-editor/test-with-playwright are not deeply readonly.
+      '@typescript-eslint/prefer-readonly-parameter-types': 'off',
       'e2e/no-imports': 'off',
       'virtual-dom/no-object-attribute-values': 'off',
       'virtual-dom/prefer-constants': 'off',

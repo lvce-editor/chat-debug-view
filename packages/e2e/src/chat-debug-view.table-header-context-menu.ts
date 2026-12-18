@@ -2,12 +2,17 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.table-header-context-menu'
 
+interface SavedState {
+  readonly visibleTableColumns: readonly string[]
+}
+
 const assertVisibleTableColumns = (actual: readonly string[], expected: readonly string[]): void => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
     throw new Error(`Expected visibleTableColumns to equal ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`)
   }
 }
 
+// Requires the integrated Chat Debug session and its renderer context menu.
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Locator }) => {
@@ -31,6 +36,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   const rowCells = Locator('.TableBody .TableRow .TableCell')
 
   // act
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleHeaderContextMenu', 0, 300)
 
   // assert
@@ -57,10 +63,11 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   const headerCell1 = headerCells.nth(1)
   await expect(headerCell1).toHaveText('Status')
   await expect(rowCells).toHaveCount(2)
-  const savedStateAfterToggle = await Command.execute('ChatDebug.saveState')
+  const savedStateAfterToggle = await Command.execute<SavedState>('ChatDebug.saveState')
   assertVisibleTableColumns(savedStateAfterToggle.visibleTableColumns, ['type', 'status'])
 
   // act
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleHeaderContextMenu', 0, 300)
   await ContextMenu.selectItem('Reset columns')
 
@@ -73,6 +80,6 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   await expect(rowCells).toHaveCount(3)
   const rowCell1 = rowCells.nth(1)
   await expect(rowCell1).toHaveText('250 ms')
-  const savedStateAfterReset = await Command.execute('ChatDebug.saveState')
+  const savedStateAfterReset = await Command.execute<SavedState>('ChatDebug.saveState')
   assertVisibleTableColumns(savedStateAfterReset.visibleTableColumns, ['type', 'duration', 'status'])
 }

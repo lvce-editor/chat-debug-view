@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.filter-input-context-menu'
 
+// Requires the integrated Chat Debug session and its renderer context menu.
 export const skip = 1
 
 export const test: Test = async ({ ChatDebug, expect, KeyBoard, Locator }) => {
@@ -21,6 +22,7 @@ export const test: Test = async ({ ChatDebug, expect, KeyBoard, Locator }) => {
   ])
 
   const filterInput = Locator('.ChatDebugViewFilterInput--devtools')
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- typing focuses the input for the keyboard context menu below
   await filterInput.type('request')
 
   await KeyBoard.press('Shift+F10')
