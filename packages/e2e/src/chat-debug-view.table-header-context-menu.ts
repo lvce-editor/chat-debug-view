@@ -2,6 +2,10 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-debug-view.table-header-context-menu'
 
+interface SavedState {
+  readonly visibleTableColumns: readonly string[]
+}
+
 const assertVisibleTableColumns = (actual: readonly string[], expected: readonly string[]): void => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
     throw new Error(`Expected visibleTableColumns to equal ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`)
@@ -59,7 +63,7 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   const headerCell1 = headerCells.nth(1)
   await expect(headerCell1).toHaveText('Status')
   await expect(rowCells).toHaveCount(2)
-  const savedStateAfterToggle = await Command.execute('ChatDebug.saveState')
+  const savedStateAfterToggle = await Command.execute<SavedState>('ChatDebug.saveState')
   assertVisibleTableColumns(savedStateAfterToggle.visibleTableColumns, ['type', 'status'])
 
   // act
@@ -76,6 +80,6 @@ export const test: Test = async ({ ChatDebug, Command, ContextMenu, expect, Loca
   await expect(rowCells).toHaveCount(3)
   const rowCell1 = rowCells.nth(1)
   await expect(rowCell1).toHaveText('250 ms')
-  const savedStateAfterReset = await Command.execute('ChatDebug.saveState')
+  const savedStateAfterReset = await Command.execute<SavedState>('ChatDebug.saveState')
   assertVisibleTableColumns(savedStateAfterReset.visibleTableColumns, ['type', 'duration', 'status'])
 }

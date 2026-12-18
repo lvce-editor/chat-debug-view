@@ -22,6 +22,7 @@ export const test: Test = async ({ ChatDebug, expect, KeyBoard, Locator }) => {
   ])
 
   const filterInput = Locator('.ChatDebugViewFilterInput--devtools')
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- typing focuses the input for the keyboard context menu below
   await filterInput.type('request')
 
   await KeyBoard.press('Shift+F10')
