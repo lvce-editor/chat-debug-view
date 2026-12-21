@@ -12,7 +12,7 @@ test('getHeadersInfoSectionDom should return empty nodes when the section is col
     key: HeaderSectionKey.ResponseHeaders,
   })
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getHeadersInfoSectionDom should render plain text for sections without a link', () => {
@@ -24,7 +24,7 @@ test('getHeadersInfoSectionDom should render plain text for sections without a l
     key: HeaderSectionKey.General,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'ChatDebugViewHeadersSectionInfo',
@@ -43,7 +43,7 @@ test('getHeadersInfoSectionDom should render linked response header info when th
     key: HeaderSectionKey.ResponseHeaders,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: 'ChatDebugViewHeadersSectionInfo',

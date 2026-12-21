@@ -26,7 +26,7 @@ test('getEditorDom should render the non-virtualized editor DOM', () => {
 
   const result = getEditorDom(lineData)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: EditorContainer,

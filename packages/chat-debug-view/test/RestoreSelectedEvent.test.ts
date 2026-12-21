@@ -38,13 +38,13 @@ test('restoreSelectedEvent should load details for the selected visible event', 
 
   const result = await restoreSelectedEvent(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     selectedEvent,
     selectedEventId: 2,
     selectedEventIndex: 1,
   })
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 2, 'response']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 2, 'response']])
 })
 
 test('restoreSelectedEvent should clear selection when the selected event is no longer visible', async () => {
@@ -75,7 +75,7 @@ test('restoreSelectedEvent should clear selection when the selected event is no 
 
   const result = await restoreSelectedEvent(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     selectedEvent: null,
     selectedEventId: null,
@@ -128,7 +128,7 @@ test('restoreSelectedEvent should preserve merged ai request and response detail
 
   const result = await restoreSelectedEvent(state)
 
-  expect(result.selectedEvent).toEqual(
+  expect(result.selectedEvent).toStrictEqual(
     expect.objectContaining({
       requestEvent: {
         body: {
@@ -150,5 +150,5 @@ test('restoreSelectedEvent should preserve merged ai request and response detail
       },
     }),
   )
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'ai-request']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'ai-request']])
 })

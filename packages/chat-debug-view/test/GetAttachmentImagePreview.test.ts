@@ -37,7 +37,7 @@ test('getAttachmentImagePreview should return an image preview for image attachm
 
   const result = await getAttachmentImagePreview(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     alt: 'diagram.png',
     previewType: 'image',
     src: 'data:image/png;base64,preview',
@@ -82,7 +82,7 @@ test.each([
 
   const result = await getAttachmentImagePreview(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     alt: name,
     previewType: 'image',
     src: `data:${mimeType};base64,preview`,
@@ -113,7 +113,7 @@ test('getAttachmentImagePreview should return an SVG preview without bitmap vali
 
   const result = await getAttachmentImagePreview(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     alt: 'photo.svg',
     previewType: 'image',
     src: 'data:image/svg+xml;base64,preview',
@@ -192,7 +192,7 @@ test('getAttachmentImagePreview should return an image preview for removed image
 
   const result = await getAttachmentImagePreview(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     alt: 'removed.png',
     previewType: 'image',
     src: 'data:image/png;base64,preview',

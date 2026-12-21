@@ -33,7 +33,7 @@ test('getLightweightEvent should keep only summary fields', () => {
   })
   const result = getLightweightEvent(event, 5)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     duration: 7,
     endTime: '2026-01-01T00:00:00.000Z',
     eventId: 5,
@@ -70,9 +70,9 @@ test('handleSashPointerDown and handleSashPointerUp should return the same state
   const state = createDefaultState()
   const pointerDownState = handleSashPointerDown(state, 10, 20)
 
-  expect(pointerDownState).toEqual({
+  expect(pointerDownState).toStrictEqual({
     ...state,
     sashPointerActive: true,
   })
-  expect(handleSashPointerUp(pointerDownState, 10, 20)).toEqual(state)
+  expect(handleSashPointerUp(pointerDownState, 10, 20)).toStrictEqual(state)
 })

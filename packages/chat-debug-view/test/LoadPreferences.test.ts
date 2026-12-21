@@ -9,8 +9,8 @@ test('loadPreferences should return chat debug preferences', async () => {
 
   const result = await loadPreferences()
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     autoRefresh: true,
   })
-  expect(rendererRpc.invocations).toEqual([['Preferences.get', 'chatDebug.autoRefresh']])
+  expect(rendererRpc.invocations).toStrictEqual([['Preferences.get', 'chatDebug.autoRefresh']])
 })

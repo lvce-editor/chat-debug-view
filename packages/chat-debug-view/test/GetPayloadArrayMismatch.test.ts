@@ -6,7 +6,7 @@ test('getPayloadArrayMismatch should return mismatch when actual value is not an
     throw new Error('unexpected recursive call')
   })
 
-  expect(mismatch).toEqual({
+  expect(mismatch).toStrictEqual({
     actual: 'hello',
     expected: ['hello'],
     message: 'Expected payload.items to be an array but got "hello"',
@@ -19,7 +19,7 @@ test('getPayloadArrayMismatch should return mismatch when actual array is too sh
     throw new Error('unexpected recursive call')
   })
 
-  expect(mismatch).toEqual({
+  expect(mismatch).toStrictEqual({
     actual: ['hello'],
     expected: ['hello', 'extra'],
     message: 'Expected payload.items to have at least 2 items but got 1',
@@ -39,7 +39,7 @@ test('getPayloadArrayMismatch should return first nested mismatch', () => {
         }
   })
 
-  expect(mismatch).toEqual({
+  expect(mismatch).toStrictEqual({
     actual: 'hello',
     expected: 'goodbye',
     message: 'Expected payload.items[0] to match',

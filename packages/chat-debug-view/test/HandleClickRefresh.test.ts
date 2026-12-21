@@ -25,6 +25,6 @@ test('handleClickRefresh should delegate to refresh', async () => {
 
   const result = await handleClickRefresh(state)
 
-  expect(result).toEqual(expectedState)
-  expect(mockRpc.invocations).toEqual([['ChatStorage.listChatViewEvents', 'session-1']])
+  expect(result).toStrictEqual(expectedState)
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.listChatViewEvents', 'session-1']])
 })

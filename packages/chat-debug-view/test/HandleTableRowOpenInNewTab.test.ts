@@ -33,7 +33,7 @@ test('handleTableRowOpenInNewTab should open the clicked event as json data uri'
   const result = await handleTableRowOpenInNewTab(state, 1)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Main.openUri',
       {
@@ -79,5 +79,5 @@ test('handleTableRowOpenInNewTab should ignore invalid row indices', async () =>
   const result = await handleTableRowOpenInNewTab(state, 5)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

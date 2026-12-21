@@ -61,7 +61,7 @@ test('getSelectedContentNodes should return token usage content for the tokens t
   const result = getSelectedContentNodes(InputName.Tokens, previewEventNodes, payloadEventNodes, responseEventNodes, tokenUsageEvent, null, null)
 
   expect(result).not.toBe(responseEventNodes)
-  expect(result[0]).toEqual(
+  expect(result[0]).toStrictEqual(
     expect.objectContaining({
       className: 'ChatDebugViewTiming',
       type: VirtualDomElements.Div,
@@ -73,7 +73,7 @@ test('getSelectedContentNodes should return timing content for the timing tab', 
   const result = getSelectedContentNodes(InputName.Timing, previewEventNodes, payloadEventNodes, responseEventNodes, selectedEvent, null, null)
 
   expect(result).not.toBe(responseEventNodes)
-  expect(result[0]).toEqual(
+  expect(result[0]).toStrictEqual(
     expect.objectContaining({
       className: 'ChatDebugViewTiming',
       type: VirtualDomElements.Div,
@@ -108,14 +108,14 @@ test('getSelectedContentNodes should return headers content for the headers tab'
   const result = getSelectedContentNodes(InputName.Headers, previewEventNodes, payloadEventNodes, responseEventNodes, eventWithHeaders, null, null)
 
   expect(result).not.toBe(responseEventNodes)
-  expect(result[0]).toEqual(
+  expect(result[0]).toStrictEqual(
     expect.objectContaining({
       className: 'ChatDebugViewHeadersSection',
       type: VirtualDomElements.Section,
     }),
   )
-  expect(result[2]).toEqual(expect.objectContaining({ text: 'General' }))
-  expect(result[3]).toEqual(
+  expect(result[2]).toStrictEqual(expect.objectContaining({ text: 'General' }))
+  expect(result[3]).toStrictEqual(
     expect.objectContaining({
       className: 'ChatDebugViewHeadersTable',
       type: VirtualDomElements.Ul,

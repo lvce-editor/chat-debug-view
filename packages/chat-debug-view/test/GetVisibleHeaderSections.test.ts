@@ -22,7 +22,7 @@ test('getVisibleHeaderSections should return visible sections in general respons
 
   const result = getVisibleHeaderSections(selectedEvent)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       heading: 'General',
       info: '',
@@ -87,7 +87,7 @@ test('getVisibleHeaderSections should derive expansion state from collapsed sect
 
   const result = getVisibleHeaderSections(selectedEvent, [HeaderSectionKey.RequestHeaders])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       heading: 'General',
       info: '',
@@ -118,7 +118,7 @@ test('getVisibleHeaderSections should derive expansion state from collapsed sect
 test('getVisibleHeaderSections should omit sections with no items', () => {
   const result = getVisibleHeaderSections(null)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getVisibleHeaderSections should preserve unknown status codes without inventing a label', () => {
@@ -133,7 +133,7 @@ test('getVisibleHeaderSections should preserve unknown status codes without inve
 
   const result = getVisibleHeaderSections(selectedEvent)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       heading: 'General',
       info: '',

@@ -20,7 +20,7 @@ test('getResponseContentNodes should return existing response nodes when availab
 test('getResponseContentNodes should return an empty array when there is no selected event', () => {
   const result = getResponseContentNodes([], null)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getResponseContentNodes should render the selected event when response nodes are missing', () => {
@@ -33,5 +33,5 @@ test('getResponseContentNodes should render the selected event when response nod
 
   const result = getResponseContentNodes([], selectedEvent)
 
-  expect(result).toEqual(getEventNode(selectedEvent))
+  expect(result).toStrictEqual(getEventNode(selectedEvent))
 })

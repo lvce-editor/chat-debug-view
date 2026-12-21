@@ -88,7 +88,7 @@ test('getTimelineInfo should return zero selection percentages for zero-duration
   expect(result.endSeconds).toBe(0)
   expect(result.selectionStartPercent).toBe(0)
   expect(result.selectionEndPercent).toBe(0)
-  expect(result.buckets).toEqual([
+  expect(result.buckets).toStrictEqual([
     {
       count: 2,
       endSeconds: 0,

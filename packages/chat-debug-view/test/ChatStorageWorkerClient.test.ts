@@ -20,8 +20,8 @@ test('listChatViewEvents should invoke ChatStorageWorker with the session id', a
 
   const result = await ChatStorageWorkerClient.listChatViewEvents('session-1')
 
-  expect(result).toEqual(expected)
-  expect(mockRpc.invocations).toEqual([['ChatStorage.listChatViewEvents', 'session-1']])
+  expect(result).toStrictEqual(expected)
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.listChatViewEvents', 'session-1']])
 })
 
 test('loadSelectedEvent should invoke ChatStorageWorker with the requested event identity', async () => {
@@ -37,8 +37,8 @@ test('loadSelectedEvent should invoke ChatStorageWorker with the requested event
 
   const result = await ChatStorageWorkerClient.loadSelectedEvent('session-1', 2, 'response')
 
-  expect(result).toEqual(expected)
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 2, 'response']])
+  expect(result).toStrictEqual(expected)
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 2, 'response']])
 })
 
 test('registerUpdateListener should invoke ChatStorageWorker with the listener identity', async () => {
@@ -48,5 +48,5 @@ test('registerUpdateListener should invoke ChatStorageWorker with the listener i
 
   await ChatStorageWorkerClient.registerUpdateListener('session-1', 'handleStorageWorkerUpdate', 7)
 
-  expect(mockRpc.invocations).toEqual([['ChatStorage.registerUpdateListener', 'session-1', 'handleStorageWorkerUpdate', 7]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.registerUpdateListener', 'session-1', 'handleStorageWorkerUpdate', 7]])
 })

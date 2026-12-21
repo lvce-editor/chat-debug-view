@@ -20,7 +20,7 @@ test('getQuickFilterDom should render an unselected quick filter pill', () => {
     readonly role?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       ariaSelected: false,
       childCount: 1,
@@ -50,7 +50,7 @@ test('getQuickFilterDom should render selected quick filter pill state', () => {
     readonly role?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       ariaSelected: true,
       childCount: 1,

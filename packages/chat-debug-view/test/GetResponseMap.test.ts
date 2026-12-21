@@ -1,6 +1,8 @@
 import { expect, test } from '@jest/globals'
 import { getResponseMap } from '../src/parts/GetResponseMap/GetResponseMap.ts'
 
+const createMap = <T>(entries: Readonly<Record<string, T>>): Record<string, T> => Object.assign(Object.create(null), entries)
+
 test('getResponseMap should return ai responses by request id', () => {
   const events = [
     {
@@ -19,10 +21,12 @@ test('getResponseMap should return ai responses by request id', () => {
 
   const result = getResponseMap(events)
 
-  expect(result).toEqual({
-    'request-1': events[0],
-    'request-2': events[1],
-  })
+  expect(result).toStrictEqual(
+    createMap({
+      'request-1': events[0],
+      'request-2': events[1],
+    }),
+  )
 })
 
 test('getResponseMap should ignore events that are not ai responses with string request ids', () => {
@@ -55,7 +59,9 @@ test('getResponseMap should ignore events that are not ai responses with string 
 
   const result = getResponseMap(events)
 
-  expect(result).toEqual({
-    'request-2': responseEvent,
-  })
+  expect(result).toStrictEqual(
+    createMap({
+      'request-2': responseEvent,
+    }),
+  )
 })

@@ -17,7 +17,7 @@ test('handleEventCategoryFilter should add another event category filter on ctrl
 
   const result = HandleEventCategoryFilter.handleEventCategoryFilter(state, EventCategoryFilter.Network, true, false)
 
-  expect(EventCategoryFilter.getSelectedEventCategoryFilters(result.categoryFilters)).toEqual([
+  expect(EventCategoryFilter.getSelectedEventCategoryFilters(result.categoryFilters)).toStrictEqual([
     EventCategoryFilter.Tools,
     EventCategoryFilter.Network,
   ])
@@ -31,7 +31,7 @@ test('handleEventCategoryFilter should switch to the clicked event category filt
 
   const result = HandleEventCategoryFilter.handleEventCategoryFilter(state, EventCategoryFilter.Network, false, false)
 
-  expect(EventCategoryFilter.getSelectedEventCategoryFilters(result.categoryFilters)).toEqual([EventCategoryFilter.Network])
+  expect(EventCategoryFilter.getSelectedEventCategoryFilters(result.categoryFilters)).toStrictEqual([EventCategoryFilter.Network])
 })
 
 test('handleEventCategoryFilter should preserve selected event when category filter still includes it', () => {

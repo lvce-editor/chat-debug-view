@@ -15,7 +15,7 @@ test('getCellStatusDom should render the error status cell', () => {
 
   const result = getCellStatusDom(event, true)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell ChatDebugViewCellStatusError',

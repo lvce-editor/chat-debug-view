@@ -20,5 +20,5 @@ test('getNormalizedDetailTabs should rebuild the tabs for the selected event', (
 
   const result = getNormalizedDetailTabs(selectedEvent, detailTabs)
 
-  expect(result).toEqual(createDetailTabs('payload', selectedEvent))
+  expect(result).toStrictEqual(createDetailTabs('payload', selectedEvent))
 })

@@ -29,7 +29,7 @@ test('getHeaderCellNodes should render the visible header cells', () => {
     readonly className?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell',

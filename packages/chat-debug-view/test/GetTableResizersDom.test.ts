@@ -13,7 +13,7 @@ test('getTableResizersDom should render one resizer per visible column boundary'
     readonly type?: number
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 4,
       className: 'Resizers',
@@ -90,7 +90,7 @@ test('getTableResizersDom should match the visible column count', () => {
     readonly name?: string
   }[]
 
-  expect(dom).toEqual(
+  expect(dom).toStrictEqual(
     expect.arrayContaining([
       {
         childCount: 1,
@@ -109,7 +109,7 @@ test('getTableResizersDom should match the visible column count', () => {
       },
     ]),
   )
-  expect(dom).not.toEqual(
+  expect(dom).not.toStrictEqual(
     expect.arrayContaining([
       expect.objectContaining({
         className: 'Resizer ResizerTwo',
@@ -121,7 +121,7 @@ test('getTableResizersDom should match the visible column count', () => {
 test('getTableResizersDom should omit resizers when fewer than two columns are visible', () => {
   const dom = GetTableResizersDom.getTableResizersDom([TableColumn.Status])
 
-  expect(dom).toEqual([])
+  expect(dom).toStrictEqual([])
 })
 
 test('getTableResizersDom should default to visible table columns when undefined is passed', () => {
@@ -133,7 +133,7 @@ test('getTableResizersDom should default to visible table columns when undefined
     readonly type?: number
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 4,
       className: 'Resizers',

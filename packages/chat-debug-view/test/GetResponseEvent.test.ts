@@ -34,7 +34,7 @@ test('getResponseEvent should return responseEvent for merged ai request/respons
     type: 'ai-request',
   }
 
-  expect(getResponseEvent(event)).toEqual({
+  expect(getResponseEvent(event)).toStrictEqual({
     id: 'resp_1',
   })
 })
@@ -51,7 +51,7 @@ test('getResponseData should return endValue value for completed response events
     type: 'ai-request',
   }
 
-  expect(getResponseData(event)).toEqual({
+  expect(getResponseData(event)).toStrictEqual({
     id: 'resp_2',
   })
 })

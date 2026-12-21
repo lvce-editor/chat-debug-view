@@ -25,7 +25,7 @@ test('getDetailTabDom should render an unselected detail tab', () => {
     readonly type?: number
   }[]
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       'aria-controls': 'ChatDebugViewDetailsPanel-preview',
       ariaSelected: false,
@@ -64,7 +64,7 @@ test('getDetailTabDom should render a selected detail tab', () => {
     readonly type?: number
   }[]
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       'aria-controls': 'ChatDebugViewDetailsPanel-timing',
       ariaSelected: true,

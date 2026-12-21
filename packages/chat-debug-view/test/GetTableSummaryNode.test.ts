@@ -3,7 +3,7 @@ import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import { getTableSummaryNode } from '../src/parts/GetTableSummaryNode/GetTableSummaryNode.ts'
 
 test('getTableSummaryNode should render a status node with the requested child count', () => {
-  expect(getTableSummaryNode(3)).toEqual({
+  expect(getTableSummaryNode(3)).toStrictEqual({
     childCount: 3,
     className: 'TableSummary',
     role: 'status',

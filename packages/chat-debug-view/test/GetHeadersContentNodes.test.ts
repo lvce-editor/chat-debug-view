@@ -33,7 +33,7 @@ test('getHeadersContentNodes should render general, response, and request header
 
   const result = getHeadersContentNodes(responseEventNodes, selectedEvent)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugViewHeadersSection',
@@ -247,7 +247,7 @@ test('getHeadersContentNodes should stringify structured header values', () => {
 
   const result = getHeadersContentNodes(responseEventNodes, selectedEvent)
 
-  expect(result.at(-1)).toEqual(text('{"nested":true}'))
+  expect(result.at(-1)).toStrictEqual(text('{"nested":true}'))
 })
 
 test('getHeadersContentNodes should render response headers when request headers are unavailable', () => {
@@ -267,12 +267,12 @@ test('getHeadersContentNodes should render response headers when request headers
 
   const result = getHeadersContentNodes(responseEventNodes, selectedEvent)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: 'ChatDebugViewHeadersSection',
     type: VirtualDomElements.Section,
   })
-  expect(result[2]).toEqual(text('General'))
+  expect(result[2]).toStrictEqual(text('General'))
   expect(result).toContainEqual(text('Request URL'))
   expect(result).toContainEqual(text('https://example.com/chat'))
   expect(result).toContainEqual(text('Status Code'))
@@ -321,12 +321,12 @@ test('getHeadersContentNodes should omit table rows for collapsed sections', () 
 
   const result = getHeadersContentNodes(responseEventNodes, selectedEvent, [HeaderSectionKey.General])
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'ChatDebugViewHeadersSection',
     type: VirtualDomElements.Section,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     ariaExpanded: false,
     childCount: 1,
     className: 'ChatDebugViewHeadersSectionHeading',

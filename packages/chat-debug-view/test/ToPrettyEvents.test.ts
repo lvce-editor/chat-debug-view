@@ -23,7 +23,7 @@ test('toPrettyEvents should include duration for merged ai request and ai respon
     type: 'success',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       durationMs: 125,
       ended: '2026-05-12T10:00:00.125Z',
@@ -86,7 +86,7 @@ test('toPrettyEvents should merge matching ai request and ai response events whi
     type: 'success',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       eventEndId: 2,
       eventId: 1,
@@ -124,7 +124,7 @@ test('toPrettyEvents should preserve the original subtype for merged tool call e
     type: 'success',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       durationMs: 125,
       ended: '2026-05-12T10:00:00.125Z',
@@ -187,7 +187,7 @@ test('toPrettyEvents should keep unmatched and non ai response events', () => {
     type: 'success',
   })
 
-  expect(result).toEqual([requestEvent, regularEvent])
+  expect(result).toStrictEqual([requestEvent, regularEvent])
 })
 
 test('toPrettyEvents should return empty array for error results', () => {
@@ -196,5 +196,5 @@ test('toPrettyEvents should return empty array for error results', () => {
     type: 'error',
   })
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

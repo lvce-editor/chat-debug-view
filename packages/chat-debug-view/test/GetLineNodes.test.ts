@@ -23,7 +23,7 @@ test('getLineNodeDom should render numbered row', () => {
     readonly text?: string
   }[]
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'row',
@@ -71,7 +71,7 @@ test('getLineNodeDom should render unnumbered row with one child', () => {
     readonly text?: string
   }[]
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'row',
@@ -122,7 +122,7 @@ test('getLineNodes should render numbered rows', () => {
     readonly text?: string
   }[]
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'row',
@@ -201,7 +201,7 @@ test('getLineNodes should preserve content child counts', () => {
     readonly type?: number
   }[]
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'row',

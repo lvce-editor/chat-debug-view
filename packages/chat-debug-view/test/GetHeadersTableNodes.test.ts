@@ -13,7 +13,7 @@ test('getHeadersTableNodes should return table and row nodes', () => {
       value: '2',
     },
   ])
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: 'ChatDebugViewHeadersTable',
     type: VirtualDomElements.Ul,

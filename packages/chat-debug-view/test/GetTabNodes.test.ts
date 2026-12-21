@@ -35,7 +35,7 @@ test('getTabNodes should render detail tabs and mark the selected tab', () => {
     readonly type?: number
   }[]
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       'aria-label': ChatDebugStrings.detailSections(),
       childCount: 4,
@@ -118,7 +118,7 @@ test('getTabNodes should render the tokens tab when usage data is available', ()
     readonly type?: number
   }[]
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       'aria-label': ChatDebugStrings.detailSections(),
       childCount: 4,

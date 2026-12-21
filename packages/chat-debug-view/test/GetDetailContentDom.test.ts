@@ -24,7 +24,7 @@ test('getDetailContentDom should wrap the selected tab content in a tabpanel', (
     },
   ])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       'aria-label': 'Response',
       childCount: 2,

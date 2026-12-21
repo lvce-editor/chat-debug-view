@@ -41,7 +41,7 @@ test('getDevtoolsRows should render tool execution labels from the event subtype
 
   const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0])])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: 'TableRow TableRowOdd',
@@ -93,7 +93,7 @@ test('getDevtoolsRows should fall back to the event type when subtype is missing
 
   const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0])])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: 'TableRow TableRowOdd',
@@ -147,7 +147,7 @@ test('getDevtoolsRows should keep tool execution labels stable when a top-level 
 
   const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0], { index: 0, overrides: { isErrorStatus: true } })])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: 'TableRow TableRowOdd',
@@ -202,7 +202,7 @@ test('getDevtoolsRows should render 400 status when tool error is nested in resu
 
   const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0], { index: 0, overrides: { isErrorStatus: true } })])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: 'TableRow TableRowOdd',
@@ -257,7 +257,7 @@ test('getDevtoolsRows should add odd and even row classes to table rows', () => 
 
   const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0]), createRow(events[1], { index: 1 })])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: 'TableRow TableRowOdd',
@@ -353,7 +353,7 @@ test('getDevtoolsRows should render merged ai request duration from timestamps',
 
   const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0])])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: 'TableRow TableRowOdd',
@@ -403,7 +403,7 @@ test('getDevtoolsRows should omit hidden columns', () => {
 
   const result = GetDevtoolsRows.getDevtoolsRows([createRow(events[0])], [TableColumn.Type, TableColumn.Status])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'TableRow TableRowOdd',
@@ -448,7 +448,7 @@ test('getDevtoolsRows should preserve row parity and selection for a virtualized
     TableColumn.defaultVisibleTableColumns,
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: 'TableRow TableRowOdd',

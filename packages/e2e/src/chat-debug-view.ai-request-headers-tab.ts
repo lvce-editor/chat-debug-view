@@ -46,7 +46,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   const detailsBottom = Locator('.ChatDebugViewDetailsBottom')
 
   await expect(headersTab).toBeVisible()
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+
   await Command.execute('ChatDebug.handleInput', 'detailTab', 'headers', false)
   await expect(detailsBottom).toContainText('Status Code')
   await expect(detailsBottom).toContainText('304 Not Modified')

@@ -13,7 +13,7 @@ test('createDetailTabs should add a headers tab for ai-request events with heade
     type: 'ai-request',
   }
 
-  expect(createDetailTabs(InputName.Headers, event)).toEqual([
+  expect(createDetailTabs(InputName.Headers, event)).toStrictEqual([
     {
       isSelected: false,
       label: 'Preview',
@@ -49,7 +49,7 @@ test('createDetailTabs should add a headers tab for ai-request events with respo
     type: 'ai-request',
   }
 
-  expect(createDetailTabs(InputName.Headers, event)).toEqual([
+  expect(createDetailTabs(InputName.Headers, event)).toStrictEqual([
     {
       isSelected: false,
       label: 'Preview',
@@ -80,7 +80,7 @@ test('createDetailTabs should fall back to response when headers are unavailable
     type: 'request',
   }
 
-  expect(createDetailTabs(InputName.Headers, event)).toEqual([
+  expect(createDetailTabs(InputName.Headers, event)).toStrictEqual([
     {
       isSelected: false,
       label: 'Preview',

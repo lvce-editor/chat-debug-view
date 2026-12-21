@@ -14,7 +14,7 @@ test('getCellMethodDom should render the method cell', () => {
 
   const result = getCellMethodDom(event)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell',

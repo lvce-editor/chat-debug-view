@@ -35,7 +35,7 @@ test('getDetailsDom should render details panel nodes, close control, and tabs',
     readonly tabIndex?: number
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugViewDetails',
@@ -145,7 +145,7 @@ test('getDetailsDom should render details panel nodes, close control, and tabs',
 test('getDetailsDom should return an empty array when there is no selected event content', () => {
   const dom = GetDetailsDom.getDetailsDom([], [], [], null, detailTabs)
 
-  expect(dom).toEqual([])
+  expect(dom).toStrictEqual([])
 })
 
 test('getDetailsDom should render timing panel content when timing tab is selected', () => {
@@ -177,7 +177,7 @@ test('getDetailsDom should render timing panel content when timing tab is select
     readonly text?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugViewDetails',
@@ -392,7 +392,7 @@ test('getDetailsDom should render selected event content when preview tab is sel
     readonly value?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugViewDetails',
@@ -525,7 +525,7 @@ test('getDetailsDom should hide the timing tab when the selected event has no ti
     readonly text?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugViewDetails',
@@ -643,7 +643,7 @@ test('getDetailsDom should render payload content when payload tab is selected',
     readonly text?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugViewDetails',

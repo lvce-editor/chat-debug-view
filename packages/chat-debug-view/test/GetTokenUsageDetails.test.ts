@@ -19,7 +19,7 @@ test('getTokenUsageDetails should extract token counts from ai-response event va
 
   const result = getTokenUsageDetails(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     cachedTokens: 32,
     inputTokens: 224,
     outputTokens: 5,
@@ -46,7 +46,7 @@ test('getTokenUsageDetails should extract token counts from merged response even
 
   const result = getTokenUsageDetails(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     inputTokens: 12,
     outputTokens: 7,
   })
@@ -66,7 +66,7 @@ test('getTokenUsageDetails should omit properties when token counts are missing'
 
   const result = getTokenUsageDetails(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     inputTokens: 9,
   })
 })

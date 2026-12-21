@@ -15,7 +15,7 @@ import { getSyntaxHighlightTokens } from '../src/parts/GetSyntaxHighlightTokens/
 test('getSyntaxHighlightTokens should highlight javascript', () => {
   const result = getSyntaxHighlightTokens('const answer = 42 // done', 'javascript')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       className: TokenKeyword,
       value: 'const',
@@ -42,7 +42,7 @@ test('getSyntaxHighlightTokens should highlight javascript', () => {
 test('getSyntaxHighlightTokens should highlight typescript', () => {
   const result = getSyntaxHighlightTokens('interface Person { age: number }', 'typescript')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       className: TokenKeyword,
       value: 'interface',
@@ -65,7 +65,7 @@ test('getSyntaxHighlightTokens should highlight typescript', () => {
 test('getSyntaxHighlightTokens should highlight css', () => {
   const result = getSyntaxHighlightTokens('.item { color: red; width: 10px; }', 'css')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       className: TokenSelector,
       value: '.item',
@@ -104,7 +104,7 @@ test('getSyntaxHighlightTokens should highlight css', () => {
 test('getSyntaxHighlightTokens should highlight html', () => {
   const result = getSyntaxHighlightTokens('<div class="hero">Hello</div>', 'html')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       className: TokenTag,
       value: '<div',
@@ -139,7 +139,7 @@ test('getSyntaxHighlightTokens should highlight html', () => {
 test('getSyntaxHighlightTokens should highlight json with existing token classes', () => {
   const result = getSyntaxHighlightTokens('{"ok": true}', 'json')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       className: 'Token TokenText',
       value: '{',
@@ -166,7 +166,7 @@ test('getSyntaxHighlightTokens should highlight json with existing token classes
 test('getSyntaxHighlightTokens should highlight python', () => {
   const result = getSyntaxHighlightTokens('def greet(name):\n    return "hi"', 'python')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       className: TokenKeyword,
       value: 'def',

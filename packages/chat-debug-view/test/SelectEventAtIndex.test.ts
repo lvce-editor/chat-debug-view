@@ -19,7 +19,7 @@ test('selectEventAtIndex should clear the selected event when the index is out o
 
   const result = await selectEventAtIndex(state, 3)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     selectedEvent: null,
     selectedEventId: null,
@@ -41,7 +41,7 @@ test('selectEventAtIndex should keep the event selected when it has no numeric e
 
   const result = await selectEventAtIndex(state, 0)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     selectedEvent: invalidEvent,
     selectedEventId: null,
@@ -92,7 +92,7 @@ test('selectEventAtIndex should preserve merged ai request and response details'
 
   const result = await selectEventAtIndex(state, 0)
 
-  expect(result.selectedEvent).toEqual(
+  expect(result.selectedEvent).toStrictEqual(
     expect.objectContaining({
       requestEvent: {
         body: {
@@ -114,5 +114,5 @@ test('selectEventAtIndex should preserve merged ai request and response details'
       },
     }),
   )
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'ai-request']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'ai-request']])
 })

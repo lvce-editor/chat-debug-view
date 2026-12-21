@@ -35,8 +35,8 @@ test('listChatViewEvents should use chat storage worker', async () => {
 
   const result = await listChatViewEvents('session-1')
 
-  expect(result).toEqual(expected)
-  expect(mockRpc.invocations).toEqual([['ChatStorage.listChatViewEvents', 'session-1']])
+  expect(result).toStrictEqual(expected)
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.listChatViewEvents', 'session-1']])
 })
 
 test('listChatViewEvents should return error when chat storage worker loading fails', async () => {
@@ -49,9 +49,9 @@ test('listChatViewEvents should return error when chat storage worker loading fa
 
   const result = await listChatViewEvents('session-1')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error,
     type: 'error',
   })
-  expect(mockRpc.invocations).toEqual([['ChatStorage.listChatViewEvents', 'session-1']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.listChatViewEvents', 'session-1']])
 })

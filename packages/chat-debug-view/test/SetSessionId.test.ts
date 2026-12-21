@@ -25,7 +25,7 @@ test('setSessionId should load events for the given session id and clear selecti
 
   const result = await setSessionId(state, 'session-1')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     errorMessage: '',
     events,
@@ -35,7 +35,7 @@ test('setSessionId should load events for the given session id and clear selecti
     selectedEventIndex: null,
     sessionId: 'session-1',
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ChatStorage.listChatViewEvents', 'session-1'],
     ['ChatStorage.registerUpdateListener', 'session-1', handleStorageWorkerUpdateRpcId, 0],
   ])
@@ -59,7 +59,7 @@ test('setSessionId should return failed-to-load state when listing events return
 
   const result = await setSessionId(state, 'session-1')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     errorMessage: getFailedToLoadMessage('session-1', error),
     events: [],
@@ -69,7 +69,7 @@ test('setSessionId should return failed-to-load state when listing events return
     selectedEventIndex: null,
     sessionId: 'session-1',
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ChatStorage.listChatViewEvents', 'session-1'],
     ['ChatStorage.registerUpdateListener', 'session-1', handleStorageWorkerUpdateRpcId, 0],
   ])
@@ -94,7 +94,7 @@ test('setSessionId should keep an empty successful result as an empty events sta
 
   const result = await setSessionId(state, 'session-2')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     errorMessage: '',
     events: [],
@@ -104,7 +104,7 @@ test('setSessionId should keep an empty successful result as an empty events sta
     selectedEventIndex: null,
     sessionId: 'session-2',
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ChatStorage.listChatViewEvents', 'session-2'],
     ['ChatStorage.registerUpdateListener', 'session-2', handleStorageWorkerUpdateRpcId, 0],
   ])

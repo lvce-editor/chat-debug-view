@@ -10,7 +10,7 @@ test('toggleTableColumnVisibility should hide a visible column', () => {
 
   const result = toggleTableColumnVisibility(state, 'duration')
 
-  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toEqual(['type', 'method', 'status', 'size'])
+  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toStrictEqual(['type', 'method', 'status', 'size'])
 })
 
 test('toggleTableColumnVisibility should restore original ordering when re-enabling a column', () => {
@@ -21,7 +21,7 @@ test('toggleTableColumnVisibility should restore original ordering when re-enabl
 
   const result = toggleTableColumnVisibility(state, 'duration')
 
-  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toEqual(['type', 'method', 'status', 'size', 'duration'])
+  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toStrictEqual(['type', 'method', 'status', 'size', 'duration'])
 })
 
 test('resetTableColumns should restore default columns', () => {
@@ -44,8 +44,8 @@ test('resetTableColumns should restore default columns', () => {
 
   const result = resetTableColumns(resizedState)
 
-  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toEqual(['type', 'method', 'status', 'size', 'duration'])
-  expect(TableColumn.getTableColumnWidths(result.tableColumns)).toEqual(TableColumn.getTableColumnWidths(createDefaultState().tableColumns))
+  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toStrictEqual(['type', 'method', 'status', 'size', 'duration'])
+  expect(TableColumn.getTableColumnWidths(result.tableColumns)).toStrictEqual(TableColumn.getTableColumnWidths(createDefaultState().tableColumns))
   expect(result.sortColumn).toBe('')
   expect(result.sortDescending).toBe(false)
 })

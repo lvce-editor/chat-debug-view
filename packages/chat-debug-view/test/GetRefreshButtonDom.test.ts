@@ -13,7 +13,7 @@ test('getRefreshButtonDom should render refresh button nodes', () => {
     readonly value?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       'aria-label': 'Refresh events',
       childCount: 1,

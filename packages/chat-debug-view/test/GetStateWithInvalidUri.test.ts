@@ -18,7 +18,7 @@ test('getStateWithInvalidUri should clear event state and set an error for inval
 
   const result = getStateWithInvalidUri(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     errorMessage: getInvalidUriMessage('invalid://session-1', ParseChatDebugUriErrorCode.InvalidUriFormat),
     events: [],

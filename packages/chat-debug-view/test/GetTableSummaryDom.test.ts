@@ -5,7 +5,7 @@ import { getTableSummaryDom } from '../src/parts/GetTableSummaryDom/GetTableSumm
 test('getTableSummaryDom should render a status region with summary items and a separator', () => {
   const result = getTableSummaryDom(['2 requests', 'Finish 2.5s'])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: 'TableSummary',

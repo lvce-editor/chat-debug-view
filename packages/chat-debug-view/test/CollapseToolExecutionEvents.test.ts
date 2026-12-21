@@ -28,7 +28,7 @@ test('collapseToolExecutionEvents should merge matching started and finished eve
 
   const result = collapseToolExecutionEvents([startedEvent, finishedEvent])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       arguments: {
         path: '/tmp/file.txt',
@@ -68,7 +68,7 @@ test('collapseToolExecutionEvents should keep non-matching events separate', () 
 
   const result = collapseToolExecutionEvents([startedEvent, finishedEvent])
 
-  expect(result).toEqual([startedEvent, finishedEvent])
+  expect(result).toStrictEqual([startedEvent, finishedEvent])
 })
 
 test('collapseToolExecutionEvents should merge handle-submit and sse-response-completed events', () => {
@@ -93,7 +93,7 @@ test('collapseToolExecutionEvents should merge handle-submit and sse-response-co
 
   const result = collapseToolExecutionEvents([startedEvent, finishedEvent])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ended: '2026-01-01T10:01:45.000Z',
       eventId: 41,
@@ -134,7 +134,7 @@ test('collapseToolExecutionEvents should keep non-adjacent handle-submit and sse
 
   const result = collapseToolExecutionEvents([startedEvent, middleEvent, finishedEvent])
 
-  expect(result).toEqual([startedEvent, middleEvent, finishedEvent])
+  expect(result).toStrictEqual([startedEvent, middleEvent, finishedEvent])
 })
 
 test('collapseToolExecutionEvents should merge matching request and response events', () => {
@@ -158,7 +158,7 @@ test('collapseToolExecutionEvents should merge matching request and response eve
 
   const result = collapseToolExecutionEvents([startedEvent, finishedEvent])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ended: '2026-01-01T10:01:45.000Z',
       eventId: 9,
@@ -197,7 +197,7 @@ test('collapseToolExecutionEvents should merge matching ai-request and ai-respon
 
   const result = collapseToolExecutionEvents([startedEvent, finishedEvent])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ended: '2026-04-19T12:00:00.004Z',
       eventId: 11,

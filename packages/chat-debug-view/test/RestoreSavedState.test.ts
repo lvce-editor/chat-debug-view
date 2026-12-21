@@ -11,7 +11,7 @@ test('restoreSavedState should restore multiple selected event category filters'
     eventCategoryFilters: [EventCategoryFilter.Tools, EventCategoryFilter.Network],
   })
 
-  expect(EventCategoryFilter.getSelectedEventCategoryFilters(result.categoryFilters)).toEqual([
+  expect(EventCategoryFilter.getSelectedEventCategoryFilters(result.categoryFilters)).toStrictEqual([
     EventCategoryFilter.Tools,
     EventCategoryFilter.Network,
   ])
@@ -24,7 +24,7 @@ test('restoreSavedState should ignore removed ui and stream category filters', (
     eventCategoryFilters: [EventCategoryFilter.Ui, EventCategoryFilter.Stream],
   })
 
-  expect(EventCategoryFilter.getSelectedEventCategoryFilters(result.categoryFilters)).toEqual([EventCategoryFilter.All])
+  expect(EventCategoryFilter.getSelectedEventCategoryFilters(result.categoryFilters)).toStrictEqual([EventCategoryFilter.All])
 })
 
 test('restoreSavedState should restore visible table columns', () => {
@@ -34,7 +34,7 @@ test('restoreSavedState should restore visible table columns', () => {
     visibleTableColumns: ['status', 'type'],
   })
 
-  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toEqual(['type', 'status'])
+  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toStrictEqual(['type', 'status'])
 })
 
 test('restoreSavedState should ignore invalid visible table columns', () => {
@@ -44,7 +44,7 @@ test('restoreSavedState should ignore invalid visible table columns', () => {
     visibleTableColumns: ['type', 'unknown'],
   })
 
-  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toEqual(['type'])
+  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toStrictEqual(['type'])
 })
 
 test('restoreSavedState should restore table column widths', () => {
@@ -60,7 +60,7 @@ test('restoreSavedState should restore table column widths', () => {
     },
   })
 
-  expect(TableColumn.getTableColumnWidths(result.tableColumns)).toEqual({
+  expect(TableColumn.getTableColumnWidths(result.tableColumns)).toStrictEqual({
     duration: 80,
     method: 92,
     size: 104,
@@ -81,7 +81,7 @@ test('restoreSavedState should ignore invalid table column widths', () => {
     },
   })
 
-  expect(TableColumn.getTableColumnWidths(result.tableColumns)).toEqual(TableColumn.getTableColumnWidths(state.tableColumns))
+  expect(TableColumn.getTableColumnWidths(result.tableColumns)).toStrictEqual(TableColumn.getTableColumnWidths(state.tableColumns))
 })
 
 test('restoreSavedState should add new visible columns for legacy saved state', () => {
@@ -97,7 +97,7 @@ test('restoreSavedState should add new visible columns for legacy saved state', 
     visibleTableColumns: ['type', 'status'],
   })
 
-  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toEqual(['type', 'status', 'size'])
+  expect(TableColumn.getVisibleTableColumns(result.tableColumns)).toStrictEqual(['type', 'status', 'size'])
 })
 
 test('restoreSavedState should merge legacy table column widths with current defaults', () => {
@@ -112,7 +112,7 @@ test('restoreSavedState should merge legacy table column widths with current def
     },
   })
 
-  expect(TableColumn.getTableColumnWidths(result.tableColumns)).toEqual({
+  expect(TableColumn.getTableColumnWidths(result.tableColumns)).toStrictEqual({
     duration: 80,
     method: 92,
     size: TableColumn.getTableColumnByName(state.tableColumns, TableColumn.Size)?.width,

@@ -88,7 +88,7 @@ test('appendStoredImageAttachmentForTest should decode base64 attachment content
     },
   ]
   expect(command).toBe('ChatStorage.appendEvent')
-  expect([...new Uint8Array(await event.blob.arrayBuffer())]).toEqual([99, 97, 116])
+  expect([...new Uint8Array(await event.blob.arrayBuffer())]).toStrictEqual([99, 97, 116])
 })
 
 test('appendStoredImageAttachmentForTest should create a canvas blob for canvas content', async () => {
@@ -179,5 +179,5 @@ test('appendStoredImageAttachmentForTest should fail when a canvas context canno
       '2026-04-10T11:38:00.000Z',
     ),
   ).rejects.toThrow('2d canvas context is not available')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

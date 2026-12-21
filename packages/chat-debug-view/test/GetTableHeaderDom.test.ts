@@ -16,7 +16,7 @@ test('getTableHeaderDom should render the table header nodes', () => {
     readonly scope?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 1,
       className: 'TableHead',
@@ -78,7 +78,7 @@ test('getTableHeaderDom should omit hidden columns', () => {
     readonly scope?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 1,
       className: 'TableHead',
@@ -130,7 +130,7 @@ test('getTableDom should render header and body nodes for the table', () => {
     readonly type?: number
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 3,
       className: 'Table',
@@ -251,7 +251,7 @@ test('getTableWrapperDom should render the wrapper node', () => {
     readonly type?: number
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'TableWrapper',
@@ -460,7 +460,7 @@ test('getTableDom should omit hidden columns from the colgroup', () => {
     readonly type?: number
   }[]
 
-  expect(dom).toEqual(
+  expect(dom).toStrictEqual(
     expect.arrayContaining([
       {
         childCount: 2,
@@ -479,7 +479,7 @@ test('getTableDom should omit hidden columns from the colgroup', () => {
       },
     ]),
   )
-  expect(dom).not.toEqual(
+  expect(dom).not.toStrictEqual(
     expect.arrayContaining([
       {
         className: 'TableCol TableColTwo',
@@ -505,7 +505,7 @@ test('getTableWrapperDom should add a focus outline when focused', () => {
   const wrapper = dom.find((node) => node.className === 'TableWrapper FocusOutline')
   const table = dom.find((node) => node.className === 'Table')
 
-  expect(wrapper).toEqual(
+  expect(wrapper).toStrictEqual(
     expect.objectContaining({
       childCount: 2,
       className: 'TableWrapper FocusOutline',
@@ -513,7 +513,7 @@ test('getTableWrapperDom should add a focus outline when focused', () => {
       type: VirtualDomElements.Div,
     }),
   )
-  expect(table).toEqual(
+  expect(table).toStrictEqual(
     expect.objectContaining({
       childCount: 3,
       className: 'Table',

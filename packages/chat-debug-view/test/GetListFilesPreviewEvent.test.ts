@@ -22,7 +22,7 @@ test('getListFilesPreviewEvent should return entries for successful list_files e
 
   const result = getListFilesPreviewEvent(event, 'list_files')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       name: 'README.md',
       type: 'file',
@@ -50,5 +50,5 @@ test('getListFilesPreviewEvent should return the full failed result for errored 
 
   const result = getListFilesPreviewEvent(event, 'list_files')
 
-  expect(result).toEqual(resultValue)
+  expect(result).toStrictEqual(resultValue)
 })

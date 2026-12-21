@@ -30,9 +30,9 @@ test('handleTableHeaderClick should sort current events ascending and descending
   const ascendingState = HandleTableHeaderClick.handleTableHeaderClick(state, TableColumn.Type)
   const descendingState = HandleTableHeaderClick.handleTableHeaderClick(ascendingState, TableColumn.Type)
 
-  expect(getCurrentEvents(ascendingState)).toEqual([requestEvent, responseEvent])
+  expect(getCurrentEvents(ascendingState)).toStrictEqual([requestEvent, responseEvent])
   expect(ascendingState.selectedEventIndex).toBe(1)
-  expect(getCurrentEvents(descendingState)).toEqual([responseEvent, requestEvent])
+  expect(getCurrentEvents(descendingState)).toStrictEqual([responseEvent, requestEvent])
   expect(descendingState.selectedEventIndex).toBe(0)
 })
 
@@ -72,8 +72,8 @@ test('handleTableHeaderClick should sort size ascending and descending when clic
   const ascendingState = HandleTableHeaderClick.handleTableHeaderClick(state, TableColumn.Size)
   const descendingState = HandleTableHeaderClick.handleTableHeaderClick(ascendingState, TableColumn.Size)
 
-  expect(getCurrentEvents(ascendingState)).toEqual([smallerEvent, largerEvent])
+  expect(getCurrentEvents(ascendingState)).toStrictEqual([smallerEvent, largerEvent])
   expect(ascendingState.selectedEventIndex).toBe(1)
-  expect(getCurrentEvents(descendingState)).toEqual([largerEvent, smallerEvent])
+  expect(getCurrentEvents(descendingState)).toStrictEqual([largerEvent, smallerEvent])
   expect(descendingState.selectedEventIndex).toBe(0)
 })

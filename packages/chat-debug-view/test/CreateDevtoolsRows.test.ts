@@ -21,7 +21,7 @@ test('createDevtoolsRows should derive row state for a virtualized slice', () =>
 
   const result = CreateDevtoolsRows.createDevtoolsRows(events, 3, 2)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       event: events[0],
       index: 2,
@@ -59,7 +59,7 @@ test('createDevtoolsRows should mark error rows from event status', () => {
 
   const result = CreateDevtoolsRows.createDevtoolsRows(events, null)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       event: events[0],
       index: 0,

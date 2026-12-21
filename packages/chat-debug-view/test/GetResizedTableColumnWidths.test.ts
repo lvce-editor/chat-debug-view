@@ -27,7 +27,7 @@ test('getResizedTableColumnWidths should resize the preceding visible column', (
     1,
   )
 
-  expect(TableColumn.getTableColumnWidths(result)).toEqual({
+  expect(TableColumn.getTableColumnWidths(result)).toStrictEqual({
     duration: 110,
     method: 90,
     size: 100,
@@ -45,7 +45,7 @@ test('getResizedTableColumnWidths should clamp resized widths to the minimum wid
     1,
   )
 
-  expect(TableColumn.getTableColumnWidths(result)).toEqual({
+  expect(TableColumn.getTableColumnWidths(result)).toStrictEqual({
     duration: 110,
     method: 90,
     size: 100,
@@ -63,7 +63,7 @@ test('getResizedTableColumnWidths should allow shrinking the status column below
     2,
   )
 
-  expect(TableColumn.getTableColumnWidths(result)).toEqual({
+  expect(TableColumn.getTableColumnWidths(result)).toStrictEqual({
     duration: 110,
     method: 90,
     size: 100,

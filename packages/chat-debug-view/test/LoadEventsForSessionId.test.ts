@@ -17,7 +17,7 @@ test('loadEventsForSessionId should return failed-to-load state when listing eve
 
   const result = await loadEventsForSessionId(state, 'session-1')
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getStateWithTimelineInfo({
       ...state,
       errorMessage: getFailedToLoadMessage('session-1', error),
@@ -29,7 +29,7 @@ test('loadEventsForSessionId should return failed-to-load state when listing eve
       sessionId: 'session-1',
     }),
   )
-  expect(mockRpc.invocations).toEqual([['ChatStorage.listChatViewEvents', 'session-1']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.listChatViewEvents', 'session-1']])
 })
 
 test('loadEventsForSessionId should return session-not-found state when no events are found', async () => {
@@ -43,7 +43,7 @@ test('loadEventsForSessionId should return session-not-found state when no event
 
   const result = await loadEventsForSessionId(state, 'session-1')
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getStateWithTimelineInfo({
       ...state,
       errorMessage: getSessionNotFoundMessage('session-1'),
@@ -55,5 +55,5 @@ test('loadEventsForSessionId should return session-not-found state when no event
       sessionId: 'session-1',
     }),
   )
-  expect(mockRpc.invocations).toEqual([['ChatStorage.listChatViewEvents', 'session-1']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.listChatViewEvents', 'session-1']])
 })

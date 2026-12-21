@@ -22,7 +22,7 @@ test('getDetailsTopVirtualDom should render details top, close control, and tabs
     readonly tabIndex?: number
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugViewDetailsTop',

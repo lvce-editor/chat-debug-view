@@ -11,7 +11,7 @@ test('handleHeaderContextMenu should open context menu and not change state', as
   const result = await HandleHeaderContextMenu.handleHeaderContextMenu(state, 10, 20)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       state.uid,

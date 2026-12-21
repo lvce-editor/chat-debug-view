@@ -26,7 +26,7 @@ test('saveState should persist serializable non-layout state fields', () => {
   }
   const result = SaveState.saveState(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     eventCategoryFilter: 'tools',
     eventCategoryFilters: ['tools'],
     filterValue: 'error',

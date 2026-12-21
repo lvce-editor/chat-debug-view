@@ -10,7 +10,7 @@ test('getDebugErrorDom should render root and error message nodes', () => {
     readonly type?: number
   }[]
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'ChatDebugView',

@@ -23,7 +23,7 @@ test('getPayloadEvent should return only the arguments object for list_files too
 
   const result = GetPayloadEvent.getPayloadEvent(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     uri: 'file:///workspace',
   })
 })
@@ -58,7 +58,7 @@ test('getPayloadEvent should return requestEvent for merged ai request/response 
 
   const result = GetPayloadEvent.getPayloadEvent(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     input: ['1+1'],
   })
 })

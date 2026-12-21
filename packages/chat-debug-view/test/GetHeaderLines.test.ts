@@ -8,16 +8,16 @@ test('getHeaderLines should format primitive header values', () => {
       Enabled: true,
       Retries: 3,
     }),
-  ).toEqual(['  headers: {', "    'Authorization': 'Bearer test-token',", "    'Enabled': 'true',", "    'Retries': '3',", '  },'])
+  ).toStrictEqual(['  headers: {', "    'Authorization': 'Bearer test-token',", "    'Enabled': 'true',", "    'Retries': '3',", '  },'])
 })
 
 test('getHeaderLines should ignore non-record and non-primitive header values', () => {
-  expect(getHeaderLines(undefined)).toEqual([])
+  expect(getHeaderLines(undefined)).toStrictEqual([])
   expect(
     getHeaderLines({
       Nested: {
         ok: true,
       },
     }),
-  ).toEqual([])
+  ).toStrictEqual([])
 })

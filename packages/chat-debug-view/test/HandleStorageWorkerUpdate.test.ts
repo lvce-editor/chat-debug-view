@@ -9,5 +9,5 @@ test('handleStorageWorkerUpdate should ask the renderer worker to refresh the vi
 
   await HandleStorageWorkerUpdate.handleStorageWorkerUpdate(23)
 
-  expect(mockRpc.invocations).toEqual([['Viewlet.executeViewletCommand', 23, 'ChatDebug.handleClickRefresh']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.executeViewletCommand', 23, 'ChatDebug.handleClickRefresh']])
 })
