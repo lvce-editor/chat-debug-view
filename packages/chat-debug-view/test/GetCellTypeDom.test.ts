@@ -13,7 +13,7 @@ test('getCellTypeDom should render the type cell', () => {
 
   const result = getCellTypeDom(event)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell',

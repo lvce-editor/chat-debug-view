@@ -30,7 +30,7 @@ test('getTableWrapperWrapperDom should wrap the table wrapper and summary nodes'
     readonly type?: number
   }[]
 
-  expect(dom[0]).toEqual(
+  expect(dom[0]).toStrictEqual(
     expect.objectContaining({
       childCount: 2,
       className: 'TableWrapperWrapper',

@@ -13,7 +13,7 @@ test('getMenuEntries2 should return checked table header entries and reset actio
     menuId: MenuChatDebugTableHeader,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: ['type'],
       command: 'ChatDebug.toggleTableColumnVisibility',
@@ -89,7 +89,7 @@ test('getMenuEntries2 should include one toggle entry per table column in state 
     }
   }
 
-  expect(toggleEntryIds).toEqual(state.tableColumns.map((column) => column.name))
+  expect(toggleEntryIds).toStrictEqual(state.tableColumns.map((column) => column.name))
   expect(toggleEntryIds.filter((id) => id === 'duration')).toHaveLength(1)
   expect(toggleEntryIds.filter((id) => id === 'method')).toHaveLength(1)
 })
@@ -102,7 +102,7 @@ test('getMenuEntries2 should pass the clicked row index to the copy command', ()
     menuId: MenuChatDebugTableBody,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: [3],
       command: 'ChatDebug.handleTableRowCopy',

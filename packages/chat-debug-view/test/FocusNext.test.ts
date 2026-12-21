@@ -38,14 +38,14 @@ test('focusNext should select the first row when nothing is selected', async () 
 
   expect(result.selectedEventIndex).toBe(0)
   expect(getSelectedDetailTab(result.detailTabs)).toBe('preview')
-  expect(result.selectedEvent).toEqual({
+  expect(result.selectedEvent).toStrictEqual({
     detail: 'row-1',
     eventId: 1,
     subType: 'request',
     timestamp: '2026-03-08T00:00:00.000Z',
     type: 'request',
   })
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'request']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'request']])
 })
 
 test('focusNext should stop at the last row', async () => {
@@ -80,5 +80,5 @@ test('focusNext should stop at the last row', async () => {
   const result = await focusNext(state)
 
   expect(result.selectedEventIndex).toBe(1)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

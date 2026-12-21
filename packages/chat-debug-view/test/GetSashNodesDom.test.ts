@@ -6,13 +6,13 @@ import * as GetSashNodesDom from '../src/parts/GetSashNodesDom/GetSashNodesDom.t
 test('getSashNodesDom should return empty array when no event is selected', () => {
   const nodes = GetSashNodesDom.getSashNodesDom(false)
 
-  expect(nodes).toEqual([])
+  expect(nodes).toStrictEqual([])
 })
 
 test('getSashNodesDom should return sash when event is selected', () => {
   const nodes = GetSashNodesDom.getSashNodesDom(true)
 
-  expect(nodes).toEqual([
+  expect(nodes).toStrictEqual([
     {
       childCount: 0,
       className: 'Sash',

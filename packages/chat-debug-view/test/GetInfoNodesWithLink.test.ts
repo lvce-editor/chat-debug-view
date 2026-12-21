@@ -5,7 +5,7 @@ import { getInfoNodesWithLink } from '../src/parts/GetInfoNodesWithLink/GetInfoN
 test('getInfoNodesWithLink should render a single info container with linked label text', () => {
   const result = getInfoNodesWithLink('Some headers may not be displayed due to Access-Control-Expose-Headers header.')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: 'ChatDebugViewHeadersSectionInfo',

@@ -33,7 +33,7 @@ test('getVirtualizedEditorDom should render the editor with a scrollbar when req
     showScrollBar: true,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: `${EditorContainer} ${PreviewVirtualizedEditor}`,

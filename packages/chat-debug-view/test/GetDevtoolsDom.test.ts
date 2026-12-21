@@ -239,7 +239,7 @@ test('getDevtoolsDom should expose the events container application role', () =>
   }[]
   const eventsPane = dom.find((node) => node.className === 'ChatDebugViewEvents ChatDebugViewEventsFullWidth')
 
-  expect(eventsPane).toEqual(
+  expect(eventsPane).toStrictEqual(
     expect.objectContaining({
       role: 'application',
     }),
@@ -414,7 +414,7 @@ test('getDevtoolsDom should expose none role on the devtools split container', (
   }[]
   const splitPane = dom.find((node) => node.className === 'ChatDebugViewDevtoolsSplit')
 
-  expect(splitPane).toEqual(
+  expect(splitPane).toStrictEqual(
     expect.objectContaining({
       role: 'none',
     }),

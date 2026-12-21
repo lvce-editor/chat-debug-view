@@ -13,7 +13,7 @@ test('loadEventsFromUri should return invalid-uri state when the uri cannot be p
 
   const result = await loadEventsFromUri(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     errorMessage: getInvalidUriMessage('invalid://session-1', ParseChatDebugUriErrorCode.InvalidUriFormat),
     events: [],

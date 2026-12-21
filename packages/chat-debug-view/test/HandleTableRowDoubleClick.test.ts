@@ -54,7 +54,7 @@ test('handleTableRowDoubleClick should open response json data for endValue resp
   const result = await handleTableRowDoubleClick(state, tableClientX, row0ClientY)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Main.openUri',
       {
@@ -109,7 +109,7 @@ test('handleTableRowDoubleClick should open merged responseEvent json data', asy
   const result = await handleTableRowDoubleClick(state, tableClientX, row0ClientY)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Main.openUri',
       {
@@ -150,7 +150,7 @@ test('handleTableRowDoubleClick should ignore clicks outside the table body', as
   const result = await handleTableRowDoubleClick(state, tableClientX, 171)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleTableRowDoubleClick should ignore rows without response data', async () => {
@@ -185,7 +185,7 @@ test('handleTableRowDoubleClick should ignore rows without response data', async
   const result = await handleTableRowDoubleClick(state, tableClientX, row0ClientY)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleTableRowDoubleClick should ignore out-of-range rows', async () => {
@@ -210,5 +210,5 @@ test('handleTableRowDoubleClick should ignore out-of-range rows', async () => {
   const result = await handleTableRowDoubleClick(state, tableClientX, row2ClientY)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

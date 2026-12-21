@@ -13,7 +13,7 @@ test('diff should return empty array when initial changes only', () => {
     initial: !oldState.initial,
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('diff should return RenderIncremental and RenderCss when filter changes', () => {
@@ -23,7 +23,7 @@ test('diff should return RenderIncremental and RenderCss when filter changes', (
     filterValue: 'error',
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental, DiffType.RenderCss])
+  expect(result).toStrictEqual([DiffType.RenderIncremental, DiffType.RenderCss])
 })
 
 test('diff should return RenderIncremental and RenderCss when event category filter changes', () => {
@@ -33,7 +33,7 @@ test('diff should return RenderIncremental and RenderCss when event category fil
     categoryFilters: EventCategoryFilter.createCategoryFilters(EventCategoryFilter.Tools),
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental, DiffType.RenderCss])
+  expect(result).toStrictEqual([DiffType.RenderIncremental, DiffType.RenderCss])
 })
 
 test('diff should return RenderIncremental and RenderCss when selectedEventIndex changes', () => {
@@ -43,7 +43,7 @@ test('diff should return RenderIncremental and RenderCss when selectedEventIndex
     selectedEventIndex: 1,
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental, DiffType.RenderCss])
+  expect(result).toStrictEqual([DiffType.RenderIncremental, DiffType.RenderCss])
 })
 
 test('diff should return RenderIncremental and RenderCss when collapsedHeaderSections change', () => {
@@ -53,7 +53,7 @@ test('diff should return RenderIncremental and RenderCss when collapsedHeaderSec
     collapsedHeaderSections: [HeaderSectionKey.General] as const,
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental, DiffType.RenderCss])
+  expect(result).toStrictEqual([DiffType.RenderIncremental, DiffType.RenderCss])
 })
 
 test('diff should return RenderIncremental and RenderCss when selectedEvent changes', () => {
@@ -67,7 +67,7 @@ test('diff should return RenderIncremental and RenderCss when selectedEvent chan
     },
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental, DiffType.RenderCss])
+  expect(result).toStrictEqual([DiffType.RenderIncremental, DiffType.RenderCss])
 })
 
 test('diff should return RenderIncremental and RenderCss when tableWidth changes', () => {
@@ -77,7 +77,7 @@ test('diff should return RenderIncremental and RenderCss when tableWidth changes
     tableWidth: 520,
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental, DiffType.RenderCss])
+  expect(result).toStrictEqual([DiffType.RenderIncremental, DiffType.RenderCss])
 })
 
 test('diff should return RenderIncremental and RenderCss when table column widths change', () => {
@@ -90,7 +90,7 @@ test('diff should return RenderIncremental and RenderCss when table column width
     }),
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental, DiffType.RenderCss])
+  expect(result).toStrictEqual([DiffType.RenderIncremental, DiffType.RenderCss])
 })
 
 test('diff should return RenderIncremental and RenderCss when width changes', () => {
@@ -100,7 +100,7 @@ test('diff should return RenderIncremental and RenderCss when width changes', ()
     width: 640,
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental, DiffType.RenderCss])
+  expect(result).toStrictEqual([DiffType.RenderIncremental, DiffType.RenderCss])
 })
 
 test('diff should return RenderIncremental and RenderCss when timelineHeight changes', () => {
@@ -110,7 +110,7 @@ test('diff should return RenderIncremental and RenderCss when timelineHeight cha
     timelineHeight: 96,
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental, DiffType.RenderCss])
+  expect(result).toStrictEqual([DiffType.RenderIncremental, DiffType.RenderCss])
 })
 
 test('diff should return RenderIncremental and RenderCss when table sort changes', () => {
@@ -120,7 +120,7 @@ test('diff should return RenderIncremental and RenderCss when table sort changes
     sortColumn: 'type' as const,
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental, DiffType.RenderCss])
+  expect(result).toStrictEqual([DiffType.RenderIncremental, DiffType.RenderCss])
 })
 
 test('diff should return empty array when no observed properties change', () => {
@@ -129,5 +129,5 @@ test('diff should return empty array when no observed properties change', () => 
     ...oldState,
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

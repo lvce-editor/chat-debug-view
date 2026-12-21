@@ -10,7 +10,7 @@ test('getImagePreviewDom should wrap the stats and alt text in separate spans', 
     stats: '2 × 2 px · 3 B',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugViewImagePreview',

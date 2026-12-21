@@ -111,18 +111,18 @@ test('getFilteredEvents should return all visible events when filter is empty', 
 
 test('getFilteredEvents should treat @tools as plain text in the filter input', () => {
   const result = GetFilteredEvents.getFilteredEvents(events, '@tools', getCategoryFilters([EventCategoryFilter.All]), true, true, true)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getFilteredEvents should treat category tokens as plain text when combined with search text', () => {
   const result = GetFilteredEvents.getFilteredEvents(events, '  @TOOLS hello  ', getCategoryFilters([EventCategoryFilter.All]), true, true, true)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getFilteredEvents should prefer finished event payload for merged tool previews when tool pills are selected', () => {
   const result = GetFilteredEvents.getFilteredEvents(events, '', getCategoryFilters([EventCategoryFilter.Tools]), true, true, true)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     expect.objectContaining({
       output: {
         contents: 'hello',
@@ -134,7 +134,7 @@ test('getFilteredEvents should prefer finished event payload for merged tool pre
 
 test('getFilteredEvents should show only network events for network category filter', () => {
   const result = GetFilteredEvents.getFilteredEvents(events, '', getCategoryFilters([EventCategoryFilter.Network]), true, true, true)
-  expect(result).toEqual([events[2]])
+  expect(result).toStrictEqual([events[2]])
 })
 
 test('getFilteredEvents should include merged ai request response events for network category filter', () => {
@@ -167,7 +167,7 @@ test('getFilteredEvents should include merged ai request response events for net
     true,
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ended: '2026-01-01T10:04:01.250Z',
       eventId: 7,
@@ -197,7 +197,7 @@ test('getFilteredEvents should show events from multiple selected category filte
     true,
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     events[2],
     expect.objectContaining({
       toolName: 'read_file',
@@ -230,7 +230,7 @@ test('getFilteredEvents should include tool-request-response events for tools ca
     true,
   )
 
-  expect(result).toEqual([toolRequestResponseEvent])
+  expect(result).toStrictEqual([toolRequestResponseEvent])
 })
 
 test('getFilteredEvents should collapse matching ai-request and ai-response-success events', () => {
@@ -263,7 +263,7 @@ test('getFilteredEvents should collapse matching ai-request and ai-response-succ
     true,
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ended: '2026-01-01T10:04:01.250Z',
       eventId: 7,
@@ -295,5 +295,5 @@ test('getFilteredEvents should match using the selected category filter eventTyp
 
   const result = GetFilteredEvents.getFilteredEvents(events, '', customCategoryFilters, true, true, true)
 
-  expect(result).toEqual([events[2]])
+  expect(result).toStrictEqual([events[2]])
 })

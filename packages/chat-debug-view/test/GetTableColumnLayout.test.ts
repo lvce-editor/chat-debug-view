@@ -5,7 +5,7 @@ import * as GetTableColumnLayout from '../src/parts/TableColumnLayout/GetTableCo
 test('getTableColumnLayout should return empty layout when no columns are visible', () => {
   const result = GetTableColumnLayout.getTableColumnLayout(480, [], TableColumn.createTableColumns())
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     fixedColumns: [],
     resizerLefts: [],
     visibleColumns: [],
@@ -16,7 +16,7 @@ test('getTableColumnLayout should return empty layout when no columns are visibl
 test('getTableColumnLayout should order visible columns and clamp widths for remaining space', () => {
   const result = GetTableColumnLayout.getTableColumnLayout(360, ['status', 'type', 'method', 'size', 'duration'], TableColumn.createTableColumns())
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     fixedColumns: ['type', 'method', 'status', 'size'],
     resizerLefts: [88, 144, 200, 280],
     visibleColumns: ['type', 'method', 'status', 'size', 'duration'],
@@ -27,7 +27,7 @@ test('getTableColumnLayout should order visible columns and clamp widths for rem
 test('getTableColumnLayout should give a single visible column the full table width', () => {
   const result = GetTableColumnLayout.getTableColumnLayout(240, ['status'], TableColumn.createTableColumns())
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     fixedColumns: [],
     resizerLefts: [],
     visibleColumns: ['status'],
@@ -48,7 +48,7 @@ test('getTableColumnLayout should allow the trailing status column to use a smal
     }),
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     fixedColumns: ['type', 'method', 'status', 'size'],
     resizerLefts: [88, 144, 200, 280],
     visibleColumns: ['type', 'method', 'status', 'size', 'duration'],

@@ -33,7 +33,7 @@ test('handleTableRowCopy should write the clicked event as json to the clipboard
   const result = await handleTableRowCopy(state, 1)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ClipBoard.writeText',
       JSON.stringify(
@@ -74,5 +74,5 @@ test('handleTableRowCopy should ignore invalid row indices', async () => {
   const result = await handleTableRowCopy(state, 5)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

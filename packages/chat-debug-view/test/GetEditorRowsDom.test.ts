@@ -18,7 +18,7 @@ test('getEditorRowsDom should render each line inside the rows container', () =>
 
   const result = getEditorRowsDom(lineData)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: EditorRows,

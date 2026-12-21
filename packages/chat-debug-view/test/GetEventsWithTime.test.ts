@@ -28,7 +28,7 @@ test('getEventsWithTime should keep only events with a valid timestamp', () => {
 
   const result = getEventsWithTime(events)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       event: events[0],
       time: Date.parse('2026-01-01T10:00:00.000Z'),

@@ -67,7 +67,7 @@ test('handleEventRowClick should select the clicked event row and load details',
   const result = await handleEventRowClickAt(state, tableClientX, row2ClientY, 0)
 
   expect(result.selectedEventIndex).toBe(2)
-  expect(result.selectedEvent).toEqual({
+  expect(result.selectedEvent).toStrictEqual({
     detail: 'value',
     duration: 1,
     endTime: '2026-03-08T00:00:02.000Z',
@@ -76,7 +76,7 @@ test('handleEventRowClick should select the clicked event row and load details',
     subType: 'request',
     type: 'request',
   })
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 3, 'request']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 3, 'request']])
 })
 
 test('handleEventRowClick should ignore clicks outside the table body', async () => {
@@ -130,7 +130,8 @@ test('handleEventRowClick should fall back to the in-memory event when it has no
 
   expect(result.selectedEventIndex).toBe(0)
   expect(result.selectedEventId).toBeNull()
-  expect(result.selectedEvent).toEqual({
+  expect(result.selectedEvent).toStrictEqual({
+    eventId: undefined,
     path: '/chat',
     subType: 'request',
     timestamp: '2026-03-08T00:00:00.000Z',
@@ -160,7 +161,7 @@ test('handleEventRowClick should fall back to the selected list event when loadi
 
   expect(result.selectedEventIndex).toBe(0)
   expect(result.selectedEventId).toBe(1)
-  expect(result.selectedEvent).toEqual({
+  expect(result.selectedEvent).toStrictEqual({
     eventId: 1,
     path: '/chat',
     sessionId: 'session-1',
@@ -168,7 +169,7 @@ test('handleEventRowClick should fall back to the selected list event when loadi
     timestamp: '2026-03-08T00:00:00.000Z',
     type: 'request',
   })
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'request']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'request']])
 })
 
 test('handleEventRowClick should preserve selected detail tab when switching rows', async () => {
@@ -203,14 +204,14 @@ test('handleEventRowClick should preserve selected detail tab when switching row
 
   expect(getSelectedDetailTab(result.detailTabs)).toBe('preview')
   expect(result.selectedEventIndex).toBe(1)
-  expect(result.selectedEvent).toEqual({
+  expect(result.selectedEvent).toStrictEqual({
     detail: 'preview',
     eventId: 2,
     subType: 'response',
     timestamp: '2026-03-08T00:00:01.000Z',
     type: 'response',
   })
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 2, 'response']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 2, 'response']])
 })
 
 test('handleEventRowClick should fall back to response and hide timing when the selected event has no timing details', async () => {
@@ -248,7 +249,7 @@ test('handleEventRowClick should fall back to response and hide timing when the 
   expect(getSelectedDetailTab(result.detailTabs)).toBe('response')
   expect(hasDetailTab(result.detailTabs, 'timing')).toBe(false)
   expect(result.selectedEventIndex).toBe(1)
-  expect(result.selectedEvent).toEqual({
+  expect(result.selectedEvent).toStrictEqual({
     detail: 'preview',
     eventId: 2,
     subType: 'chat-message-added',
@@ -256,5 +257,5 @@ test('handleEventRowClick should fall back to response and hide timing when the 
     timestamp: '2026-03-08T00:00:01.000Z',
     type: 'chat-message-added',
   })
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 2, 'chat-message-added']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 2, 'chat-message-added']])
 })

@@ -108,7 +108,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   const tokensTab = Locator('.ChatDebugViewDetailsTop [name="tokens"]')
 
   await expect(tokensTab).toHaveCount(1)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+
   await Command.execute('ChatDebug.handleInput', 'detailTab', 'tokens', false)
 
   const detailsBottom = Locator('.ChatDebugViewDetailsBottom')

@@ -197,7 +197,7 @@ test('getPayloadMismatch should return structured mismatch info without throwing
     },
   )
 
-  expect(mismatch).toEqual({
+  expect(mismatch).toStrictEqual({
     actual: 'hello',
     expected: 'goodbye',
     message: 'Expected payload.arguments.input[0] to equal "goodbye" but got "hello"',

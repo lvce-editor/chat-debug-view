@@ -15,7 +15,7 @@ test('getTableCellDom should render a method cell', () => {
 
   const result = getTableCellDom(TableColumn.Method, event, false)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell',
@@ -37,7 +37,7 @@ test('getTableCellDom should render a size cell', () => {
 
   const result = getTableCellDom(TableColumn.Size, event, false)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell ChatDebugViewCellSize',
@@ -58,5 +58,5 @@ test('getTableCellDom should return an empty array for unknown columns', () => {
 
   const result = getTableCellDom('unknown-column' as TableColumn.TableColumnName, event, false)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

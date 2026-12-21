@@ -18,12 +18,12 @@ test('getHeaderSectionNodes should render expanded section with info message', (
     ],
     key: HeaderSectionKey.ResponseHeaders,
   })
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: 'ChatDebugViewHeadersSection',
     type: VirtualDomElements.Section,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     ariaExpanded: true,
     childCount: 1,
     className: 'ChatDebugViewHeadersSectionHeading',
@@ -48,7 +48,7 @@ test('getHeaderSectionNodes should render expanded section with info message', (
     target: '_blank',
     type: VirtualDomElements.A,
   })
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: 'ChatDebugViewHeadersSection',
@@ -120,12 +120,12 @@ test('getHeaderSectionNodes should omit table and info when collapsed', () => {
     ],
     key: HeaderSectionKey.General,
   })
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'ChatDebugViewHeadersSection',
     type: VirtualDomElements.Section,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     ariaExpanded: false,
     childCount: 1,
     className: 'ChatDebugViewHeadersSectionHeading',

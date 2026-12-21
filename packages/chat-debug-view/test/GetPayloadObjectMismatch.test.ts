@@ -6,7 +6,7 @@ test('getPayloadObjectMismatch should return mismatch when actual value is not a
     throw new Error('unexpected recursive call')
   })
 
-  expect(mismatch).toEqual({
+  expect(mismatch).toStrictEqual({
     actual: 'hello',
     expected: { input: 'hello' },
     message: 'Expected payload to be an object but got "hello"',
@@ -19,7 +19,7 @@ test('getPayloadObjectMismatch should return mismatch when expected property is 
     throw new Error('unexpected recursive call')
   })
 
-  expect(mismatch).toEqual({
+  expect(mismatch).toStrictEqual({
     actual: undefined,
     expected: true,
     message: 'Expected payload.missing to exist',
@@ -39,7 +39,7 @@ test('getPayloadObjectMismatch should return first nested mismatch', () => {
         }
   })
 
-  expect(mismatch).toEqual({
+  expect(mismatch).toStrictEqual({
     actual: 'hello',
     expected: 'goodbye',
     message: 'Expected payload.input to match',

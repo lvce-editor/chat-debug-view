@@ -36,11 +36,11 @@ const events: readonly ChatViewEvent[] = [
 test('filterEventsByTimelineRange should filter events between start and end seconds', () => {
   const result = filterEventsByTimelineRange(events, '5', '7')
 
-  expect(result).toEqual([events[1], events[2]])
+  expect(result).toStrictEqual([events[1], events[2]])
 })
 
 test('filterEventsByTimelineRange should return original events when the range is invalid', () => {
   const result = filterEventsByTimelineRange(events, '-1', 'nope')
 
-  expect(result).toEqual(events)
+  expect(result).toStrictEqual(events)
 })

@@ -19,5 +19,5 @@ test('appendStoredEventForTest should append the event through the chat storage 
   const result = await AppendStoredEventForTest.appendStoredEventForTest(state, event)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ChatStorage.appendEvent', event]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.appendEvent', event]])
 })

@@ -5,7 +5,7 @@ import { getTokenSegments } from '../src/parts/GetTokenSegments/GetTokenSegments
 test('getTokenSegments should classify keys even when whitespace appears before the colon', () => {
   const result = getTokenSegments('{"name" : "value"}')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       className: TokenText,
       value: '{',
@@ -32,7 +32,7 @@ test('getTokenSegments should classify keys even when whitespace appears before 
 test('getTokenSegments should keep escaped quotes inside string tokens', () => {
   const result = getTokenSegments('{"message":"say \\"hi\\""}')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       className: TokenText,
       value: '{',
@@ -59,7 +59,7 @@ test('getTokenSegments should keep escaped quotes inside string tokens', () => {
 test('getTokenSegments should parse negative, decimal, and exponent numbers', () => {
   const result = getTokenSegments('[-12.5e+3,0,42.75]')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       className: TokenText,
       value: '[',
@@ -94,7 +94,7 @@ test('getTokenSegments should parse negative, decimal, and exponent numbers', ()
 test('getTokenSegments should classify booleans and null separately from surrounding punctuation', () => {
   const result = getTokenSegments('[true,false,null]')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       className: TokenText,
       value: '[',

@@ -15,8 +15,8 @@ test('loadSelectedEvent should use chat storage worker', async () => {
 
   const result = await loadSelectedEvent({ eventId: 1, sessionId: 'session-1', type: 'request' })
 
-  expect(result).toEqual(event)
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'request']])
+  expect(result).toStrictEqual(event)
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'request']])
 })
 
 test('loadSelectedEvent should return the selected event details from the worker', async () => {
@@ -32,8 +32,8 @@ test('loadSelectedEvent should return the selected event details from the worker
 
   const result = await loadSelectedEvent({ eventId: 1, sessionId: 'session-1', type: 'request' })
 
-  expect(result).toEqual(event)
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'request']])
+  expect(result).toStrictEqual(event)
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'request']])
 })
 
 test('loadSelectedEvent should return null when the worker has no details', async () => {
@@ -44,5 +44,5 @@ test('loadSelectedEvent should return null when the worker has no details', asyn
   const result = await loadSelectedEvent({ eventId: 1, sessionId: 'session-1', type: 'request' })
 
   expect(result).toBeNull()
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'request']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 1, 'request']])
 })

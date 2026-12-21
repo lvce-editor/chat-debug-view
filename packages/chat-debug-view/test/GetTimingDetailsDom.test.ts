@@ -20,7 +20,7 @@ test('getTimingDetailsDom should render started ended and duration rows', () => 
 
   const result = getTimingDetailsDom(event)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 4,
       className: 'ChatDebugViewTiming',

@@ -17,7 +17,7 @@ test('getSplitViewDom should render only the events pane when details are closed
 
   const result = GetSplitViewDom.getSplitViewDom(1, 'ChatDebugViewEvents ChatDebugViewEventsFullWidth', tableNodes, sashNodes, detailsNodes)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'ChatDebugViewEvents ChatDebugViewEventsFullWidth',
@@ -43,7 +43,7 @@ test('getSplitViewDom should wrap events table and details panes in the split la
 
   const result = GetSplitViewDom.getSplitViewDom(3, 'ChatDebugViewEvents', tableNodes, sashNodes, detailsNodes)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: 'ChatDebugViewDevtoolsSplit',

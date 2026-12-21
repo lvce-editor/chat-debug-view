@@ -32,7 +32,7 @@ test('loadContent should return failed-to-load state when listing events returns
 
   const result = await loadContent(state, {})
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getStateWithTimelineInfo({
       ...state,
       categoryFilters: EventCategoryFilter.createCategoryFilters(),
@@ -46,8 +46,8 @@ test('loadContent should return failed-to-load state when listing events returns
       tableColumns,
     }),
   )
-  expect(rendererRpc.invocations).toEqual([['Preferences.get', 'chatDebug.autoRefresh']])
-  expect(chatStorageRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([['Preferences.get', 'chatDebug.autoRefresh']])
+  expect(chatStorageRpc.invocations).toStrictEqual([
     ['ChatStorage.listChatViewEvents', 'session-1'],
     ['ChatStorage.registerUpdateListener', 'session-1', handleStorageWorkerUpdateRpcId, 5],
   ])
@@ -86,7 +86,7 @@ test('loadContent should restore the selected event preview from selectedEventId
 
   const result = await loadContent(state, {})
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getStateWithTimelineInfo({
       ...state,
       categoryFilters: EventCategoryFilter.createCategoryFilters('response'),
@@ -101,8 +101,8 @@ test('loadContent should restore the selected event preview from selectedEventId
       tableColumns,
     }),
   )
-  expect(rendererRpc.invocations).toEqual([['Preferences.get', 'chatDebug.autoRefresh']])
-  expect(chatStorageRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([['Preferences.get', 'chatDebug.autoRefresh']])
+  expect(chatStorageRpc.invocations).toStrictEqual([
     ['ChatStorage.listChatViewEvents', 'session-1'],
     ['ChatStorage.loadSelectedEvent', 'session-1', 2, 'response'],
     ['ChatStorage.registerUpdateListener', 'session-1', handleStorageWorkerUpdateRpcId, 8],
@@ -146,7 +146,7 @@ test('loadContent should restore selected event and detail tab from savedState',
 
   const result = await loadContent(state, savedState)
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getStateWithTimelineInfo({
       ...state,
       categoryFilters: EventCategoryFilter.createCategoryFilters('response'),
@@ -161,8 +161,8 @@ test('loadContent should restore selected event and detail tab from savedState',
       tableColumns,
     }),
   )
-  expect(rendererRpc.invocations).toEqual([['Preferences.get', 'chatDebug.autoRefresh']])
-  expect(chatStorageRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([['Preferences.get', 'chatDebug.autoRefresh']])
+  expect(chatStorageRpc.invocations).toStrictEqual([
     ['ChatStorage.listChatViewEvents', 'session-1'],
     ['ChatStorage.loadSelectedEvent', 'session-1', 2, 'response'],
     ['ChatStorage.registerUpdateListener', 'session-1', handleStorageWorkerUpdateRpcId, 9],
@@ -204,8 +204,8 @@ test('loadContent should initialize the virtual table window on first load when 
   expect(result.tableMinLineY).toBe(0)
   expect(result.tableMaxLineY).toBeGreaterThan(0)
   expect(result.tableMaxLineY).toBeLessThanOrEqual(events.length)
-  expect(rendererRpc.invocations).toEqual([['Preferences.get', 'chatDebug.autoRefresh']])
-  expect(chatStorageRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([['Preferences.get', 'chatDebug.autoRefresh']])
+  expect(chatStorageRpc.invocations).toStrictEqual([
     ['ChatStorage.listChatViewEvents', 'session-1'],
     ['ChatStorage.registerUpdateListener', 'session-1', handleStorageWorkerUpdateRpcId, 10],
   ])

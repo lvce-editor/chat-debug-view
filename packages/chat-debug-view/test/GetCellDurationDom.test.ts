@@ -15,7 +15,7 @@ test('getCellDurationDom should render the duration cell', () => {
 
   const result = getCellDurationDom(event)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell ChatDebugViewCellDuration',
@@ -38,7 +38,7 @@ test('getCellDurationDom should render second-range durations with spaced second
 
   const result = getCellDurationDom(event)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell ChatDebugViewCellDuration',

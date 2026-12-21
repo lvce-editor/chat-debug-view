@@ -11,7 +11,7 @@ test('getLegacyEventsDom should expose the events container application role', (
     readonly type?: number
   }[]
 
-  expect(dom[0]).toEqual({
+  expect(dom[0]).toStrictEqual({
     childCount: 1,
     className: 'ChatDebugViewEvents',
     role: 'application',

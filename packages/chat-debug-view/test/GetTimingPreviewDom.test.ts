@@ -14,7 +14,7 @@ const event: ChatViewEvent = {
 test('getTimingPreviewDom should render a timeline-style duration bar', () => {
   const result = getTimingPreviewDom(event)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'ChatDebugViewTimingPreview',

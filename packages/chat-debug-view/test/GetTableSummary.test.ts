@@ -14,7 +14,7 @@ test('getTableSummaries should render singular summary for one event', () => {
     },
   ]
 
-  expect(getTableSummaries(events)).toEqual(['1 request', 'Finish 250ms'])
+  expect(getTableSummaries(events)).toStrictEqual(['1 request', 'Finish 250ms'])
 })
 
 test('getTableSummaries should render plural summary for multiple events', () => {
@@ -39,7 +39,7 @@ test('getTableSummaries should render plural summary for multiple events', () =>
     },
   ]
 
-  expect(getTableSummaries(events)).toEqual(['2 requests', 'Finish 2.5s'])
+  expect(getTableSummaries(events)).toStrictEqual(['2 requests', 'Finish 2.5s'])
 })
 
 test('getTableSummaries should fall back to zero milliseconds when events have no valid time range', () => {
@@ -53,5 +53,5 @@ test('getTableSummaries should fall back to zero milliseconds when events have n
     },
   ]
 
-  expect(getTableSummaries(events)).toEqual(['1 request', 'Finish 0ms'])
+  expect(getTableSummaries(events)).toStrictEqual(['1 request', 'Finish 0ms'])
 })

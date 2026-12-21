@@ -6,7 +6,7 @@ import { getEditorSelectionDom } from '../src/parts/GetEditorSelectionDom/GetEdi
 test('getEditorSelectionDom should render only the selection container when cursor is null', () => {
   const result = getEditorSelectionDom(null)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: EditorSelections,
@@ -21,7 +21,7 @@ test('getEditorSelectionDom should render a cursor selection when a cursor is pr
     rowIndex: 3,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: EditorSelections,

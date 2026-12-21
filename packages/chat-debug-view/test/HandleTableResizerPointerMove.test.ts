@@ -20,7 +20,7 @@ test('handleTableResizerPointerMove should update the first visible column width
 
   const result = HandleTableResizerPointerMove.handleTableResizerPointerMove(pointerDownState, 340)
 
-  expect(TableColumn.getTableColumnWidths(result.tableColumns)).toEqual({
+  expect(TableColumn.getTableColumnWidths(result.tableColumns)).toStrictEqual({
     duration: 110,
     method: 90,
     size: 100,

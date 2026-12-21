@@ -10,7 +10,7 @@ test('getHeaderRowNodes should return odd row class for even index', () => {
     },
     0,
   )
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugViewHeadersRow ChatDebugViewHeadersRowOdd',
@@ -39,7 +39,7 @@ test('getHeaderRowNodes should return even row class for odd index', () => {
     },
     1,
   )
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: 'ChatDebugViewHeadersRow ChatDebugViewHeadersRowEven',
     type: VirtualDomElements.Li,

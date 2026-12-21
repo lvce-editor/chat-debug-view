@@ -17,7 +17,7 @@ test('refresh should return invalid-uri state when session id cannot be resolved
 
   const result = await refresh(state)
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getStateWithTimelineInfo({
       ...state,
       errorMessage: getInvalidUriMessage('invalid://session-1', ParseChatDebugUriErrorCode.InvalidUriFormat),
@@ -45,7 +45,7 @@ test('refresh should return session-not-found state when latest events are empty
 
   const result = await refresh(state)
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getStateWithTimelineInfo({
       ...state,
       errorMessage: getSessionNotFoundMessage('session-1'),
@@ -55,7 +55,7 @@ test('refresh should return session-not-found state when latest events are empty
       selectedEventIndex: null,
     }),
   )
-  expect(mockRpc.invocations).toEqual([['ChatStorage.listChatViewEvents', 'session-1']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.listChatViewEvents', 'session-1']])
 })
 
 test('refresh should update events with latest data from chat storage worker', async () => {
@@ -74,7 +74,7 @@ test('refresh should update events with latest data from chat storage worker', a
 
   const result = await refresh(state)
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getStateWithTimelineInfo({
       ...state,
       errorMessage: '',
@@ -84,7 +84,7 @@ test('refresh should update events with latest data from chat storage worker', a
       selectedEventIndex: null,
     }),
   )
-  expect(mockRpc.invocations).toEqual([['ChatStorage.listChatViewEvents', 'session-1']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.listChatViewEvents', 'session-1']])
 })
 
 test('refresh should return failed-to-load state when listing events returns an error', async () => {
@@ -102,7 +102,7 @@ test('refresh should return failed-to-load state when listing events returns an 
 
   const result = await refresh(state)
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getStateWithTimelineInfo({
       ...state,
       errorMessage: getFailedToLoadMessage('session-1', error),
@@ -112,5 +112,5 @@ test('refresh should return failed-to-load state when listing events returns an 
       selectedEventIndex: null,
     }),
   )
-  expect(mockRpc.invocations).toEqual([['ChatStorage.listChatViewEvents', 'session-1']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.listChatViewEvents', 'session-1']])
 })

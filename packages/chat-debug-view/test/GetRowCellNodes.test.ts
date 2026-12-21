@@ -43,7 +43,7 @@ test('getRowCellNodes should render visible columns in order using the event sub
 
   const result = GetRowCellNodes.getRowCellNodes(event, false, [TableColumn.Type, TableColumn.Method, TableColumn.Duration, TableColumn.Status])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell',
@@ -84,7 +84,7 @@ test('getRowCellNodes should apply error status styling and ignore unknown colum
 
   const result = GetRowCellNodes.getRowCellNodes(event, true, [TableColumn.Status, 'unknown-column'])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell ChatDebugViewCellStatusError',
@@ -106,7 +106,7 @@ test('getRowCellNodes should fall back to the event type in the type column when
 
   const result = GetRowCellNodes.getRowCellNodes(event, false, [TableColumn.Type])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell',
@@ -128,7 +128,7 @@ test('getRowCellNodes should render the mapped http-like method for file operati
 
   const result = GetRowCellNodes.getRowCellNodes(event, false, [TableColumn.Method])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'TableCell',

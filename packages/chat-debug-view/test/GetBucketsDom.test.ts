@@ -22,13 +22,13 @@ test('getBucketsDom should render the bucket container followed by bucket nodes'
     },
   ])
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: 'ChatDebugViewTimelineBuckets',
     type: VirtualDomElements.Div,
   })
 
-  expect(result.slice(1)).toEqual([
+  expect(result.slice(1)).toStrictEqual([
     {
       childCount: 1,
       className: 'ChatDebugViewTimelineBucket ChatDebugViewTimelineBucketSelected',

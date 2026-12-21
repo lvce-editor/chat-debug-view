@@ -41,7 +41,7 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
 
   await ChatDebug.useDevtoolsLayout()
   await ChatDebug.selectEventRow(0)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+
   await Command.execute('ChatDebug.handleInput', 'detailTab', 'headers', false)
 
   const requestHeadersHeading = Locator('.ChatDebugViewHeadersSectionHeading[value="requestHeaders"]')
@@ -51,12 +51,10 @@ export const test: Test = async ({ ChatDebug, Command, expect, Locator }) => {
   await expect(requestHeadersHeading).toHaveAttribute('aria-expanded', 'true')
   await expect(authorizationHeader).toHaveCount(1)
 
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleInput', 'toggleHeadersSection', 'requestHeaders', false)
   await expect(requestHeadersHeading).toHaveAttribute('aria-expanded', 'false')
   await expect(authorizationHeader).toHaveCount(0)
 
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ChatDebug.handleInput', 'toggleHeadersSection', 'requestHeaders', false)
   await expect(requestHeadersHeading).toHaveAttribute('aria-expanded', 'true')
   await expect(authorizationHeader).toHaveCount(1)

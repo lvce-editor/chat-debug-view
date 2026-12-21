@@ -21,7 +21,7 @@ test('getPayloadContentNodes should return existing payload nodes when available
 test('getPayloadContentNodes should return an empty array when there is no selected event', () => {
   const result = getPayloadContentNodes([], null)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getPayloadContentNodes should render the selected event payload', () => {
@@ -41,5 +41,5 @@ test('getPayloadContentNodes should render the selected event payload', () => {
 
   const result = getPayloadContentNodes([], selectedEvent)
 
-  expect(result).toEqual(getEventNode(getPayloadEvent(selectedEvent)))
+  expect(result).toStrictEqual(getEventNode(getPayloadEvent(selectedEvent)))
 })

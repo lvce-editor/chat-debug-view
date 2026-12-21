@@ -9,7 +9,7 @@ test('getEditorRowDom should wrap the line nodes in an editor row', () => {
     nodes: [text('alpha'), text('beta')],
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: EditorRow,

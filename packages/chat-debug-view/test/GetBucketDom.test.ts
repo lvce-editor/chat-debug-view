@@ -13,7 +13,7 @@ test('getBucketDom should render selected bucket with units', () => {
     unitCount: 2,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'ChatDebugViewTimelineBucket ChatDebugViewTimelineBucketSelected',
@@ -52,7 +52,7 @@ test('getBucketDom should render empty bucket placeholder', () => {
     unitCount: 0,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'ChatDebugViewTimelineBucket',

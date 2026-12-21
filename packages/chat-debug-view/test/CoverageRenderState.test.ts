@@ -23,7 +23,7 @@ test('applyRender should return an empty array when there are no diff items', ()
     uid: 7,
   }
 
-  expect(ApplyRender.applyRender(state, state, [])).toEqual([])
+  expect(ApplyRender.applyRender(state, state, [])).toStrictEqual([])
 })
 
 test('applyRender should return commands for each diff item', () => {
@@ -49,8 +49,8 @@ test('applyRender should return commands for each diff item', () => {
   const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderCss, DiffType.RenderItems])
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual([ViewletCommand.SetCss, 7, expect.any(String)])
-  expect(result[1]).toEqual([ViewletCommand.SetDom2, 7, expect.any(Array)])
+  expect(result[0]).toStrictEqual([ViewletCommand.SetCss, 7, expect.any(String)])
+  expect(result[1]).toStrictEqual([ViewletCommand.SetDom2, 7, expect.any(Array)])
 })
 
 test.skip('diff2 should diff the stored old and new state', () => {
@@ -63,7 +63,7 @@ test.skip('diff2 should diff the stored old and new state', () => {
     filterValue: 'error',
   })
 
-  expect(Diff2.diff2(uid)).toEqual([DiffType.RenderIncremental, DiffType.RenderCss])
+  expect(Diff2.diff2(uid)).toStrictEqual([DiffType.RenderIncremental, DiffType.RenderCss])
 })
 
 test('render2 should apply renderers and advance the stored old state', () => {
@@ -72,16 +72,16 @@ test('render2 should apply renderers and advance the stored old state', () => {
   const { newState, oldState } = ChatDebugViewStates.get(uid)
   const updatedState = {
     ...newState,
-    filterValue: 'warning',
+    height: newState.height + 100,
   }
   ChatDebugViewStates.set(uid, oldState, updatedState)
 
   const result = render2(uid, [DiffType.RenderCss])
   const stored = ChatDebugViewStates.get(uid)
 
-  expect(result).toEqual([[ViewletCommand.SetCss, uid, expect.any(String)]])
-  expect(stored.oldState.filterValue).toBe('warning')
-  expect(stored.newState.filterValue).toBe('warning')
+  expect(result).toStrictEqual([[ViewletCommand.SetCss, uid, expect.any(String)]])
+  expect(stored.oldState.height).toBe(updatedState.height)
+  expect(stored.newState.height).toBe(updatedState.height)
 })
 
 test('renderCss should create a SetCss command', () => {
@@ -90,7 +90,7 @@ test('renderCss should create a SetCss command', () => {
     uid: 5,
   }
 
-  expect(renderCss(state, state)).toEqual([ViewletCommand.SetCss, 5, expect.any(String)])
+  expect(renderCss(state, state)).toStrictEqual([ViewletCommand.SetCss, 5, expect.any(String)])
 })
 
 test('renderIncremental should create an empty patch set for identical states', () => {
@@ -99,7 +99,7 @@ test('renderIncremental should create an empty patch set for identical states', 
     uid: 9,
   }
 
-  expect(renderIncremental(state, state)).toEqual([ViewletCommand.SetPatches, 9, []])
+  expect(renderIncremental(state, state)).toStrictEqual([ViewletCommand.SetPatches, 9, []])
 })
 
 test('rerender should clone state deeply', () => {
@@ -118,7 +118,7 @@ test('rerender should clone state deeply', () => {
 
   const result = rerender(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result).not.toBe(state)
   expect(result.events).not.toBe(state.events)
 })
@@ -142,7 +142,7 @@ test('setEvents should replace events and reset transient state', () => {
     ],
   )
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getStateWithTimelineInfo({
       ...createDefaultState(),
       errorMessage: '',

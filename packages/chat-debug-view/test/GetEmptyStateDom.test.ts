@@ -10,12 +10,12 @@ test('getEmptyStateDom should render empty state container and message', () => {
     readonly type?: number
   }[]
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'ChatDebugViewEmpty',
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual(
+  expect(result[1]).toStrictEqual(
     expect.objectContaining({
       text: 'No events have been found',
     }),

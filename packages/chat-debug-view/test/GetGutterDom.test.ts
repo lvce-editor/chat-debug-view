@@ -18,7 +18,7 @@ const lineData: readonly LineData[] = [
 test('getGutterDom should render line numbers starting from the provided offset', () => {
   const result = getGutterDom(lineData, true, 4)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: Gutter,
@@ -42,7 +42,7 @@ test('getGutterDom should render line numbers starting from the provided offset'
 test('getGutterDom should render an empty gutter when line numbers are hidden', () => {
   const result = getGutterDom(lineData, false)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: Gutter,

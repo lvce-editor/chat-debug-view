@@ -5,7 +5,7 @@ import { getInfoNodesWithText } from '../src/parts/GetInfoNodesWithText/GetInfoN
 test('getInfoNodesWithText should render a single info container with text content', () => {
   const result = getInfoNodesWithText('Info')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'ChatDebugViewHeadersSectionInfo',

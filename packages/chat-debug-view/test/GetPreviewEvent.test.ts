@@ -156,7 +156,7 @@ test('getPreviewEvent should return response.output for sse-response-completed e
 
   const result = getPreviewEvent(event)
 
-  expect(result).toEqual(output)
+  expect(result).toStrictEqual(output)
 })
 
 test('getPreviewEvent should return only the message text for chat-message-updated events', () => {
@@ -225,7 +225,7 @@ test('getPreviewEvent should return write_file content for tool execution events
 
   const result = getPreviewEvent(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     content: 'line 1\nline 2',
     previewType: 'write-file',
     uri: 'file:///workspace/test.txt',
@@ -303,7 +303,7 @@ test('getPreviewEvent should return only result.entries for list_files tool exec
 
   const result = getPreviewEvent(event)
 
-  expect(result).toEqual(entries)
+  expect(result).toStrictEqual(entries)
 })
 
 test('getPreviewEvent should return the full failed result for list_files tool execution events', () => {
@@ -327,7 +327,7 @@ test('getPreviewEvent should return the full failed result for list_files tool e
 
   const result = getPreviewEvent(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: {
       message: 'Invalid argument: uri must be an absolute URI.',
     },
@@ -353,7 +353,7 @@ test('getPreviewEvent should prefer prepared selected event preview metadata', (
 
   const result = getPreviewEvent(event)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     alt: 'diagram.png',
     previewType: 'image',
     src: 'data:image/png;base64,preview',

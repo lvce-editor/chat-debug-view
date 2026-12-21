@@ -28,5 +28,5 @@ test('getTimingContentNodes should render timing details for the selected event'
 
   const result = getTimingContentNodes([], selectedEvent)
 
-  expect(result).toEqual(getTimingDetailsDom(selectedEvent))
+  expect(result).toStrictEqual(getTimingDetailsDom(selectedEvent))
 })

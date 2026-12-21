@@ -19,7 +19,7 @@ test('focusLast should keep the same state when there are no visible events', as
   const result = await focusLast(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('focusLast should select the final event when another row is selected', async () => {
@@ -56,12 +56,12 @@ test('focusLast should select the final event when another row is selected', asy
 
   expect(result.selectedEventIndex).toBe(1)
   expect(getSelectedDetailTab(result.detailTabs)).toBe('preview')
-  expect(result.selectedEvent).toEqual({
+  expect(result.selectedEvent).toStrictEqual({
     detail: 'row-2',
     eventId: 2,
     subType: 'response',
     timestamp: '2026-03-08T00:00:01.000Z',
     type: 'response',
   })
-  expect(mockRpc.invocations).toEqual([['ChatStorage.loadSelectedEvent', 'session-1', 2, 'response']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.loadSelectedEvent', 'session-1', 2, 'response']])
 })

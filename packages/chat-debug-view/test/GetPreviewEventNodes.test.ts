@@ -150,7 +150,7 @@ test('getPreviewEventNodes should render preview text in an editor shell', () =>
     readonly wrap?: string
   }[]
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'EditorContainer',
@@ -283,7 +283,7 @@ test('getPreviewEventNodes should virtualize plain text preview lines', () => {
     readonly type?: number
   }[]
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: 'EditorContainer PreviewVirtualizedEditor',
     onWheel: DomEventListenerFunctions.HandlePreviewTextWheel,

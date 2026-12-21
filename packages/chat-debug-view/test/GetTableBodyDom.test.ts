@@ -19,7 +19,7 @@ test('getTableBodyDom should render the table body nodes', () => {
     readonly onContextMenu?: number
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 1,
       className: 'TableBody',
@@ -42,7 +42,7 @@ test('getTableBodyDom should render an empty table body when there are no rows',
     readonly className?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 1,
       className: 'TableBody',

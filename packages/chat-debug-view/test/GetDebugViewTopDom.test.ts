@@ -21,7 +21,7 @@ test('getDebugViewTopDom should render search section', () => {
     readonly value?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugViewTop',
@@ -80,7 +80,7 @@ test('getDebugViewTopDom should render devtools search section', () => {
     readonly value?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 3,
       className: `ChatDebugViewTop ${ChatDebugViewTopDevtools}`,

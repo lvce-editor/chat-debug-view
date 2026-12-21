@@ -5,13 +5,13 @@ import { getSelectionNodesDom } from '../src/parts/GetSelectionNodesDom/GetSelec
 test('getSelectionNodesDom should return empty array when selection is incomplete', () => {
   const result = getSelectionNodesDom(true, 25, null)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getSelectionNodesDom should render selection range and markers', () => {
   const result = getSelectionNodesDom(true, 25, 75)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: 'ChatDebugViewTimelineSelectionRange',

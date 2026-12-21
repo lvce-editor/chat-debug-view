@@ -8,7 +8,7 @@ test('toggleHeadersSection should collapse a visible section', () => {
 
   const result = toggleHeadersSection(state, HeaderSectionKey.General)
 
-  expect(result.collapsedHeaderSections).toEqual([HeaderSectionKey.General])
+  expect(result.collapsedHeaderSections).toStrictEqual([HeaderSectionKey.General])
 })
 
 test('toggleHeadersSection should expand a collapsed section', () => {
@@ -19,7 +19,7 @@ test('toggleHeadersSection should expand a collapsed section', () => {
 
   const result = toggleHeadersSection(state, HeaderSectionKey.General)
 
-  expect(result.collapsedHeaderSections).toEqual([])
+  expect(result.collapsedHeaderSections).toStrictEqual([])
 })
 
 test('toggleHeadersSection should ignore invalid section names', () => {

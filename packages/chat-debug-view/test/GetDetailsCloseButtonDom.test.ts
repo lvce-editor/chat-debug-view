@@ -14,7 +14,7 @@ test('getDetailsCloseButtonDom should render close button nodes', () => {
     readonly value?: string
   }[]
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       'aria-label': 'Close details',
       childCount: 1,

@@ -16,7 +16,7 @@ test('getWriteFilePreviewText should return content and uri for write_file event
     'write_file',
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     content: 'line 1\nline 2',
     previewType: 'write-file',
     uri: 'file:///workspace/test.txt',

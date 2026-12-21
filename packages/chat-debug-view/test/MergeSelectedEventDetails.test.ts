@@ -31,7 +31,7 @@ test('mergeSelectedEventDetails should prefer the loaded response event for ai r
 
   const result = mergeSelectedEventDetails(selectedEvent, selectedEventDetails)
 
-  expect(result.responseEvent).toEqual(selectedEventDetails)
+  expect(result.responseEvent).toStrictEqual(selectedEventDetails)
 })
 
 test('mergeSelectedEventDetails should preserve selected event fields when loaded details are partial', () => {
@@ -54,7 +54,7 @@ test('mergeSelectedEventDetails should preserve selected event fields when loade
 
   const result = mergeSelectedEventDetails(selectedEvent, selectedEventDetails)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     body: {
       model: 'test',
     },

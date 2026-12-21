@@ -21,7 +21,7 @@ test('getPreviewContentNodes should return existing preview nodes when available
 test('getPreviewContentNodes should return an empty array when there is no selected event', () => {
   const result = getPreviewContentNodes([], null, null, null)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getPreviewContentNodes should derive preview nodes from the selected event', () => {
@@ -41,7 +41,7 @@ test('getPreviewContentNodes should derive preview nodes from the selected event
 
   const result = getPreviewContentNodes([], selectedEvent, 2, 4)
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getPreviewEventNodes(getPreviewEvent(selectedEvent), {
       previewTextCursor: {
         columnIndex: 4,

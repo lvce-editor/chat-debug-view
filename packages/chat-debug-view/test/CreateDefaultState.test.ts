@@ -15,18 +15,18 @@ test('createDefaultState should return expected defaults', () => {
     readonly sortDescending: boolean
   }
   expect(state).toBeDefined()
-  expect(state.categoryFilters).toEqual(EventCategoryFilter.createCategoryFilters())
-  expect(state.detailTabs).toEqual(createDetailTabs())
+  expect(state.categoryFilters).toStrictEqual(EventCategoryFilter.createCategoryFilters())
+  expect(state.detailTabs).toStrictEqual(createDetailTabs())
   expect(getSelectedDetailTab(state.detailTabs)).toBe('response')
-  expect(state.tableColumns).toEqual(defaultTableColumns)
-  expect(TableColumn.getTableColumnWidths(state.tableColumns)).toEqual({
+  expect(state.tableColumns).toStrictEqual(defaultTableColumns)
+  expect(TableColumn.getTableColumnWidths(state.tableColumns)).toStrictEqual({
     duration: 110,
     method: 90,
     size: 100,
     status: 110,
     type: 260,
   })
-  expect(TableColumn.getTableColumnByName(state.tableColumns, TableColumn.Type)).toEqual({
+  expect(TableColumn.getTableColumnByName(state.tableColumns, TableColumn.Type)).toStrictEqual({
     defaultWidth: 260,
     isVisible: true,
     label: TableColumn.getTableColumnLabel(defaultTableColumns, TableColumn.Type),
@@ -46,7 +46,7 @@ test('createDefaultState should return expected defaults', () => {
   expect(state.minDetailsWidth).toBe(280)
   expect(state.minTableWidth).toBe(240)
   expect(state.sashWidth).toBe(4)
-  expect(state.summaries).toEqual([])
+  expect(state.summaries).toStrictEqual([])
   expect(state.totalResources).toBe(0)
   expect(state.totalTransferred).toBe(0)
   expect(state.tableWidthManuallyResized).toBe(false)

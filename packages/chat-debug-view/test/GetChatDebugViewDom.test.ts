@@ -27,7 +27,7 @@ test('getChatDebugViewDom should return debug error dom when error message is se
     [],
   )
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 1,
       className: 'ChatDebugView',
@@ -118,7 +118,7 @@ test('getChatDebugViewDom should render quick filter pills in devtools layout', 
     [],
   )
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugView ChatDebugView--devtools',
@@ -271,7 +271,7 @@ test('getChatDebugViewDom should place the filter row before the main pane in de
   expect(quickFilterGroupIndex).toBeGreaterThan(filterRowIndex)
   expect(emptyStateIndex).toBeGreaterThan(quickFilterGroupIndex)
   expect(filterRow.type).toBe(VirtualDomElements.Search)
-  expect(searchField).toEqual(
+  expect(searchField).toStrictEqual(
     expect.objectContaining({
       childCount: 1,
       className: 'SearchField',
@@ -279,7 +279,7 @@ test('getChatDebugViewDom should place the filter row before the main pane in de
       type: VirtualDomElements.Div,
     }),
   )
-  expect(filterInput).toEqual(
+  expect(filterInput).toStrictEqual(
     expect.objectContaining({
       className: 'InputBox ChatDebugViewFilterInput ChatDebugViewFilterInput--devtools',
       inputType: 'search',
@@ -364,13 +364,13 @@ test('getChatDebugViewDom should render selected details panel in devtools layou
 
   expect(detailsPanel).toBeDefined()
   expect(detailsTopIndex).toBeGreaterThan(-1)
-  expect(dom[detailsTopIndex + 1]).toEqual(
+  expect(dom[detailsTopIndex + 1]).toStrictEqual(
     expect.objectContaining({
       className: 'ChatDebugViewDetailsClose',
       name: 'closeDetails',
     }),
   )
-  expect(dom[detailsTopIndex + 3]).toEqual(
+  expect(dom[detailsTopIndex + 3]).toStrictEqual(
     expect.objectContaining({
       'aria-label': 'Detail sections',
       className: 'ChatDebugViewDetailsTabs',

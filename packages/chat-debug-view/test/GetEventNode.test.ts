@@ -14,7 +14,7 @@ test('getEventNode should render json details as numbered rows', () => {
     readonly type?: number
   }[]
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'EditorContainer',
@@ -52,6 +52,7 @@ test('getEventNode should render json details as numbered rows', () => {
     {
       childCount: 2,
       className: 'EditorContent',
+      onPointerDown: undefined,
       type: VirtualDomElements.Div,
     },
     {

@@ -25,7 +25,7 @@ test('createBlob should create a text blob for text content', async () => {
 test('createBlob should decode base64 content into a blob', async () => {
   const blob = await createBlob('image/png', 'base64', btoa('cat'))
 
-  expect([...new Uint8Array(await blob.arrayBuffer())]).toEqual([99, 97, 116])
+  expect([...new Uint8Array(await blob.arrayBuffer())]).toStrictEqual([99, 97, 116])
 })
 
 test('createBlob should delegate canvas content to the canvas blob creator', async () => {

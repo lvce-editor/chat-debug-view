@@ -20,7 +20,7 @@ test('refreshEvents should prefer the current state session id over the uri sess
 
   const result = await refreshEvents(state)
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     getStateWithTimelineInfo({
       ...state,
       errorMessage: '',
@@ -29,5 +29,5 @@ test('refreshEvents should prefer the current state session id over the uri sess
       sessionId: 'session-from-state',
     }),
   )
-  expect(mockRpc.invocations).toEqual([['ChatStorage.listChatViewEvents', 'session-from-state']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatStorage.listChatViewEvents', 'session-from-state']])
 })

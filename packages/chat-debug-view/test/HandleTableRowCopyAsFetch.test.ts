@@ -33,7 +33,7 @@ test('handleTableRowCopyAsFetch should write the clicked request event as fetch 
   const result = await handleTableRowCopyAsFetch(state, 0)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ClipBoard.writeText',
       `fetch('https://example.com/chat', {
@@ -73,7 +73,7 @@ test('handleTableRowCopyAsFetch should ignore invalid row indices', async () => 
   const result = await handleTableRowCopyAsFetch(state, 5)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleTableRowCopyAsFetch should fall back to json when the event has no url', async () => {
@@ -98,7 +98,7 @@ test('handleTableRowCopyAsFetch should fall back to json when the event has no u
   const result = await handleTableRowCopyAsFetch(state, 0)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ClipBoard.writeText',
       JSON.stringify(

@@ -32,7 +32,7 @@ test('getTimelineNodes should wire interactive timeline selection handlers', () 
   }[]
   const interactive = nodes.find((node) => node.className === 'ChatDebugViewTimelineInteractive')
 
-  expect(interactive).toEqual(
+  expect(interactive).toStrictEqual(
     expect.objectContaining({
       className: 'ChatDebugViewTimelineInteractive',
       onDblClick: DomEventListenerFunctions.HandleTimelineDoubleClick,
@@ -54,7 +54,7 @@ test('getTimelineNodes should render the timeline container as a section', () =>
 
   const timeline = nodes.find((node) => node.className === 'ChatDebugViewTimeline')
 
-  expect(timeline).toEqual({
+  expect(timeline).toStrictEqual({
     childCount: 2,
     className: 'ChatDebugViewTimeline',
     onContextMenu: DomEventListenerFunctions.HandleTimelineContextMenu,
@@ -76,7 +76,7 @@ test('getTimelineNodes should render selection markers only when a range exists'
   const markers = nodes.filter((node) => node.className?.includes('ChatDebugViewTimelineSelectionMarker'))
 
   expect(range?.style).toBe('left:20%;width:60%;')
-  expect(markers).toEqual([
+  expect(markers).toStrictEqual([
     {
       childCount: 0,
       className:
@@ -106,27 +106,27 @@ test('getTimelineNodes should wrap cursor guides and selections in separate over
 
   const overlayIndex = nodes.findIndex((node) => node.className === 'ChatDebugViewTimelineSelectionOverlay')
 
-  expect(nodes[overlayIndex]).toEqual({
+  expect(nodes[overlayIndex]).toStrictEqual({
     childCount: 2,
     className: 'ChatDebugViewTimelineSelectionOverlay',
     type: VirtualDomElements.Div,
   })
-  expect(nodes[overlayIndex + 1]).toEqual({
+  expect(nodes[overlayIndex + 1]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Div,
   })
-  expect(nodes[overlayIndex + 2]).toEqual(
+  expect(nodes[overlayIndex + 2]).toStrictEqual(
     expect.objectContaining({
       className: 'ChatDebugViewTimelineCursorGuide ChatDebugViewTimelineCursorGuideVisible',
       style: 'left:50%;',
       type: VirtualDomElements.Div,
     }),
   )
-  expect(nodes[overlayIndex + 3]).toEqual({
+  expect(nodes[overlayIndex + 3]).toStrictEqual({
     childCount: 3,
     type: VirtualDomElements.Div,
   })
-  expect(nodes[overlayIndex + 4]).toEqual(
+  expect(nodes[overlayIndex + 4]).toStrictEqual(
     expect.objectContaining({
       className: 'ChatDebugViewTimelineSelectionRange',
       style: 'left:20%;width:60%;',
@@ -162,7 +162,7 @@ test('getTimelineNodes should render the timeline summary as plain text', () => 
 
   const summary = nodes.find((node) => node.text === 'Window 0s-10s of 10s')
 
-  expect(summary).toEqual(text('Window 0s-10s of 10s'))
+  expect(summary).toStrictEqual(text('Window 0s-10s of 10s'))
 })
 
 test('getTimelineNodes should omit the timeline summary for zero-duration timeline', () => {
@@ -212,7 +212,7 @@ test('getTimelineNodes should render timestamp badges across the timeline', () =
     }
   }
 
-  expect(badgeTexts).toEqual([
+  expect(badgeTexts).toStrictEqual([
     {
       style: 'left:0;transform:translateX(0);',
       text: '0ms',

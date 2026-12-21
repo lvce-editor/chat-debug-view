@@ -29,7 +29,7 @@ test('getCurrentEvents should apply event filters and timeline range', () => {
 
   const result = getCurrentEvents(state)
 
-  expect(result).toEqual([responseEvent])
+  expect(result).toStrictEqual([responseEvent])
 })
 
 test('getCurrentEvents should sort by selected table column', () => {
@@ -56,7 +56,7 @@ test('getCurrentEvents should sort by selected table column', () => {
 
   const result = getCurrentEvents(state)
 
-  expect(result).toEqual([requestEvent, responseEvent])
+  expect(result).toStrictEqual([requestEvent, responseEvent])
 })
 
 test('getCurrentEvents should sort by size numerically', () => {
@@ -85,5 +85,5 @@ test('getCurrentEvents should sort by size numerically', () => {
 
   const result = getCurrentEvents(state)
 
-  expect(result).toEqual([smallerEvent, largerEvent])
+  expect(result).toStrictEqual([smallerEvent, largerEvent])
 })

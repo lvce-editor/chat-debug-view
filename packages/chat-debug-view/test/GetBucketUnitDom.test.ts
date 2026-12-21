@@ -5,7 +5,7 @@ import { getBucketUnitDom } from '../src/parts/GetBucketUnitDom/GetBucketUnitDom
 test('getBucketUnitDom should render empty bucket placeholder', () => {
   const result = getBucketUnitDom(0, '0:0.5')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: 'ChatDebugViewTimelineBucketUnit ChatDebugViewTimelineBucketUnitEmpty',
@@ -18,7 +18,7 @@ test('getBucketUnitDom should render empty bucket placeholder', () => {
 test('getBucketUnitDom should render one unit per count', () => {
   const result = getBucketUnitDom(2, '5:7')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: 'ChatDebugViewTimelineBucketUnit',

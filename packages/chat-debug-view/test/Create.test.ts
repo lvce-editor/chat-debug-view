@@ -19,12 +19,12 @@ test('create should store state with the given uid', () => {
   expect(newState.width).toBe(300)
   expect(newState.height).toBe(400)
   expect(newState.assetDir).toBe('/assets')
-  expect(newState.detailTabs).toEqual(createDetailTabs())
-  expect(newState.tableColumns).toEqual(TableColumn.createTableColumns())
+  expect(newState.detailTabs).toStrictEqual(createDetailTabs())
+  expect(newState.tableColumns).toStrictEqual(TableColumn.createTableColumns())
   expect(newState.sessionId).toBe('')
   expect(oldState.uid).toBe(uid)
-  expect(oldState.detailTabs).toEqual(createDetailTabs())
-  expect(oldState.tableColumns).toEqual(TableColumn.createTableColumns())
+  expect(oldState.detailTabs).toStrictEqual(createDetailTabs())
+  expect(oldState.tableColumns).toStrictEqual(TableColumn.createTableColumns())
   expect(oldState.selectedEventId).toBeNull()
 })
 
@@ -50,14 +50,14 @@ test('create should restore serializable state from saved state', () => {
   expect(getSelectedDetailTab(result.oldState.detailTabs)).toBe(InputName.Preview)
   expect(result.newState.selectedEventId).toBe(7)
   expect(result.oldState.selectedEventId).toBe(7)
-  expect(TableColumn.getTableColumnWidths(result.newState.tableColumns)).toEqual({
+  expect(TableColumn.getTableColumnWidths(result.newState.tableColumns)).toStrictEqual({
     duration: 88,
     method: 92,
     size: 104,
     status: 132,
     type: 260,
   })
-  expect(TableColumn.getTableColumnWidths(result.oldState.tableColumns)).toEqual({
+  expect(TableColumn.getTableColumnWidths(result.oldState.tableColumns)).toStrictEqual({
     duration: 88,
     method: 92,
     size: 104,

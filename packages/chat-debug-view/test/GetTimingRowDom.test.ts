@@ -5,7 +5,7 @@ import { getTimingRowDom } from '../src/parts/GetTimingRowDom/GetTimingRowDom.ts
 test('getTimingRowDom should render label and value cells', () => {
   const result = getTimingRowDom('Started', 'Mar 08, 2026, 00:00:01.000 UTC')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'ChatDebugViewTimingRow',
